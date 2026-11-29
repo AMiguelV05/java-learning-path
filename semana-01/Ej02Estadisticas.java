@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Ej02Estadisticas {
@@ -27,6 +28,15 @@ public class Ej02Estadisticas {
             suma += valor;
         }
         return suma / array.length;
+    }
+
+    // Para experimento bajo el capó
+    public static void modificar(double[] datos) {
+        datos[0] = 999;
+    }
+
+    public static void reemplazar(double[] datos) {
+        datos = new double[]{1, 2, 3};
     }
 
     public static void main(String[] args) {
@@ -70,7 +80,17 @@ public class Ej02Estadisticas {
             if (pasanUmbral > 0) {
                 extra = String.format("Lecturas sobre el umbral: %d, primera en indice [%d]", pasanUmbral, indiceUmbral);
             }
-            System.out.printf("Min: %.2f | Max: %.2f | Prom: %.2f %n%s", min, max, promedio, extra);
+            System.out.printf("Min: %.2f | Max: %.2f | Prom: %.2f %n%s%n", min, max, promedio, extra);
+
+
+            // Inicio de experimento bajo el capó
+            System.out.println("Antes:   " + Arrays.toString(lecturas));
+            modificar(lecturas);
+            System.out.println("Después: " + Arrays.toString(lecturas));
+
+            System.out.println("Antes:   " + Arrays.toString(lecturas));
+            reemplazar(lecturas);
+            System.out.println("Después: " + Arrays.toString(lecturas));
         }
         else{
             System.out.println("Sin lecturas que evaluar");
@@ -78,3 +98,13 @@ public class Ej02Estadisticas {
         sc.close();
     }
 }
+
+
+/*
+    ¿Por qué modificar sí cambia el arreglo original?
+    Se está accediendo directamente al dato que contiene el Array en la posición 0 y se está modificando.
+    ¿Por qué reemplazar no lo cambia?
+    Lo que estamos haciendo es asignar una nueva dirección a la variable datos que apunta a un nuevo Array.
+    Entonces, ¿Java pasa los parámetros por valor o por referencia?
+    En java se pasan los parámetros por valor
+*/
