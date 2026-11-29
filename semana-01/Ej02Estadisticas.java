@@ -72,6 +72,9 @@ public class Ej02Estadisticas {
             }
             System.out.printf("Min: %.2f | Max: %.2f | Prom: %.2f %n%s", min, max, promedio, extra);
         }
+        else{
+            System.out.println("Sin lecturas que evaluar");
+        }
         sc.close();
     }
 }
