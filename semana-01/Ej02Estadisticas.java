@@ -106,5 +106,14 @@ public class Ej02Estadisticas {
     ¿Por qué reemplazar no lo cambia?
     Lo que estamos haciendo es asignar una nueva dirección a la variable datos que apunta a un nuevo Array.
     Entonces, ¿Java pasa los parámetros por valor o por referencia?
-    En java se pasan los parámetros por valor
+    En java se pasan los parámetros por valor. Con objetos y arreglos, el valor que se copia es la referencia.
+
+    ¿Cuántas veces se recorre el arreglo en la versión con métodos? (min, max, promedio, umbral…)
+    Se recorre cuatro veces el mismo arreglo para llegar al resultado.
+    ¿Y en tu primera versión, con un solo ciclo?
+    Solo se recorre una vez el arreglo.
+    Con 10 millones de lecturas, ¿cuál usarías y por qué?
+    Utilizaría mi primera versión, ya que solo se recorrerían los datos una vez y nos ahorraríamos
+    recursos en la ejecución (10 millones de lecturas recorridas vs 40 millones de lecturas); la desventaja es
+    que es más complicado de probar cada implementación/feature y un poco menos legible.
 */
