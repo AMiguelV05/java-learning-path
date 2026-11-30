@@ -74,9 +74,14 @@ public class Ej03LabStrings {
 * optimiza el uso de memoria.
 * ¿Por qué a == c es false?
 * Se debe a la forma en que es declarada "c", la palabra reservada "new" crea una nueva instancia
-* asignando memoria en tiempo de ejecución.
+* asignando memoria en tiempo de ejecución (queda en el heap y no en el String Pool).
 * Predicciones:
-* a==b: true
-* a==c: false
-* a.equals(c): true
+* a==b: true -> Acerté
+* a==c: false -> Acerté
+* a.equals(c): true -> Acerté
+*
+* Puntos importantes:
+* Para contraseñas se usa char[] y no String, porque String es inmutable:
+* no puedes borrarla, y queda en memoria hasta que actúe el recolector de basura.
+* La inmutabilidad sí protege rutas y URL: nadie puede cambiarlas después de que las validaste.
 * */
