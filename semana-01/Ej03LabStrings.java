@@ -1,8 +1,9 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Ej03LabStrings {
     static String invertir(String s){
+        // Con caracteres como emojis esto falla debido a que cuentan como dos char y cada char es de 16 bits,
+        // java lo guarda como dos char y con mi método el par queda al revés; reverse() ya soluciona esto.
         StringBuilder invertir = new StringBuilder();
         for(int i = s.length()-1; i >= 0; i--){
             invertir.append(s.charAt(i));
@@ -11,8 +12,8 @@ public class Ej03LabStrings {
     }
 
     static boolean esPalindromo(String s){
-        s = s.replaceAll(" ", "").toLowerCase();
-        for(int i = 0; i < s.length(); i++){
+        s = s.replace(" ", "").toLowerCase();
+        for(int i = 0; i < s.length()/2; i++){
             if(s.charAt(i) != s.charAt(s.length()-1-i)){
                 return false;
             }
@@ -22,10 +23,10 @@ public class Ej03LabStrings {
 
     static int contarVocales(String s){
         int contador = 0;
-        Character[] vocales = {'a', 'e', 'i', 'o', 'u'};
-        System.out.println(s.length());
+        String vocales = "aeiouáéíóúü";
         for (int i = 0; i < s.length(); i++) {
-            if (Arrays.asList(vocales).contains(Character.toLowerCase(s.charAt(i)))) {
+            char c = Character.toLowerCase(s.charAt(i));
+            if (vocales.indexOf(c) >= 0) {
                 contador++;
             }
         }
@@ -38,9 +39,9 @@ public class Ej03LabStrings {
 
         String s = sc.nextLine();
 
-        System.out.println(invertir(s));
-        System.out.println(contarVocales(s));
-        System.out.println(esPalindromo(s));
+        System.out.printf("Cadena invertida: %s%n", invertir(s));
+        System.out.printf("Numero de vocales: %d%n", contarVocales(s));
+        System.out.printf("Es palindromo: %b%n", esPalindromo(s));
 
         // Inicio de experimento
         String a = "hola";
@@ -49,6 +50,8 @@ public class Ej03LabStrings {
         System.out.println(a==b);
         System.out.println(a==c);
         System.out.println(a.equals(c));
+
+        sc.close();
     }
 }
 
@@ -57,7 +60,7 @@ public class Ej03LabStrings {
 * ¿Por qué String es inmutable en Java?
 * Es inmutable para garantizar seguridad, evitar problemas en multihilo, optimizar memoria y
 * permitir que hashCode() sea fiable.
-* Permite usar String como contraseñas, URL o rutas de archivo sin riesgo de que se modifiquen en otros puntos del programa
+* Permite usar String como URL o rutas de archivo sin riesgo de que se modifiquen en otros puntos del programa
 * Evita que un hilo cambie el contenido de un String usado por otro.
 * No hay riesgo de condiciones de carrera ni de lecturas parciales.
 * Java reutiliza cadenas idénticas en un área especial de memoria.
@@ -69,4 +72,11 @@ public class Ej03LabStrings {
 * Se debe precisamente al String pool, cuando el JVM detecta la declaración de una string idéntica a una que ya se había
 * declarado, el JVM retorna la referencia de la string que ya existía, lo que reduce la creación de objetos y
 * optimiza el uso de memoria.
+* ¿Por qué a == c es false?
+* Se debe a la forma en que es declarada "c", la palabra reservada "new" crea una nueva instancia
+* asignando memoria en tiempo de ejecución.
+* Predicciones:
+* a==b: true
+* a==c: false
+* a.equals(c): true
 * */
