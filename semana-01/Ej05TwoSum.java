@@ -1,4 +1,3 @@
-import javax.print.attribute.standard.Sides;
 import java.util.Arrays;
 
 public class Ej05TwoSum {
@@ -10,12 +9,12 @@ public class Ej05TwoSum {
                 }
             }
         }
-        return null;
+        throw new IllegalArgumentException("No existe solución para el objetivo " + objetivo);
     }
 
     public static void main(String[] args) {
-        int[][] nums = {{2, 7, 11, 15}, {3, 2, 4}, {3, 3}, {-5, 7, 2}};
-        int[] objetivos = {9, 6, 6, -3};
+        int[][] nums = {{2, 7, 11, 15}, {3, 2, 4}, {3, 3}, {-5, 7, 2}, {1, 2}};
+        int[] objetivos = {9, 6, 6, -3, 10};
         for (int i = 0; i < nums.length; i++) {
             System.out.println(Arrays.toString(twoSum(nums[i], objetivos[i])));
         }
@@ -41,7 +40,7 @@ public class Ej05TwoSum {
  * cuando lleguemos al resultado, guardamos los índices en un nuevo array y los retornamos.
  * ¿Por qué sale [I@1b6d3586 al imprimir un arreglo directo?
  * Imprime la referencia y el hash del arreglo [I = array de tipo int,
- * @1b6d3586 = hash code hexadecimal de la referencia del objeto en la memoria
+ * @1b6d3586 = hash code hexadecimal, es el identity hash code del objeto.
  * LEETCODE:
  * 44 ms vence al 32.10% de las soluciones, 46.9 MB vence al 33.15% de las soluciones
  */
