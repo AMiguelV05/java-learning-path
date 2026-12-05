@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 2 · Programación Orientada a Objetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: cuaderno de laboratorio, misma serie que la Clase 1; una columna con simuladores de memoria a ancho completo */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #18212e;
+  --muted: #5a6677;
+  --line: #d8dee8;
+  --accent: #1d5fb0;
+  --accent-soft: #e3edf9;
+  --spark: #d9822b;
+  --spark-soft: #fbeedd;
+  --good: #1f7a4d;
+  --bad: #b3322f;
+  --code-bg: #121a26;
+  --code-ink: #dbe4f0;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #18202c; --ink: #e6ecf4; --muted: #9aa8bb; --line: #2b3646;
+    --accent: #6fa8f0; --accent-soft: #1b2d45; --spark: #f0a35a; --spark-soft: #3a2a18;
+    --good: #5cc48f; --bad: #f07a76; --code-bg: #0a0f16; --code-ink: #dbe4f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #18202c; --ink: #e6ecf4; --muted: #9aa8bb; --line: #2b3646;
+  --accent: #6fa8f0; --accent-soft: #1b2d45; --spark: #f0a35a; --spark-soft: #3a2a18;
+  --good: #5cc48f; --bad: #f07a76; --code-bg: #0a0f16; --code-ink: #dbe4f0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+section { display: grid; gap: 16px; }
+.kicker { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+.lead { font-size: 1.12rem; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .92em; }
+p code, li code, td code, .caption code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.note { border-left: 4px solid var(--spark); background: var(--spark-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+header.hero { display: grid; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+
+.timeline { list-style: none; margin: 0 0 0 6px; padding: 0; border-left: 2px solid var(--line); display: grid; }
+.timeline li { position: relative; padding: 0 0 18px 22px; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.timeline .year { font-family: var(--font-mono); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* Pilares */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pillar { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--accent); }
+.pillar .q { font-size: .85rem; color: var(--muted); font-style: italic; }
+
+/* Simulador de memoria */
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--spark); outline-offset: 2px; }
+.sim { display: grid; gap: 14px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; border-radius: 8px; font-weight: 600; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sim-code { margin: 0; }
+.sim-code .ln { display: block; padding: 0 6px; border-radius: 4px; transition: background .3s; }
+.sim-code .ln.on { background: rgba(240,180,106,.25); }
+.mem { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: 10px; }
+.zone { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 8px; align-content: start; min-height: 170px; }
+.zone h4 { margin: 0; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.box { border: 2px solid var(--line); border-radius: 8px; padding: 8px; background: var(--surface); font-family: var(--font-mono); font-size: .8rem; display: grid; gap: 2px; transition: border-color .3s, background .3s; }
+.box .t { font-weight: 600; font-family: var(--font-body); font-size: .85rem; }
+.box .row { display: flex; justify-content: space-between; gap: 8px; }
+.box .row span:last-child { color: var(--accent); }
+.box.new { border-color: var(--spark); background: var(--spark-soft); animation: pop .5s ease-out; }
+.box.hl { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+.box.dim { opacity: .45; }
+@keyframes pop { from { transform: scale(.9); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+.caption { min-height: 5.5em; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); padding: 6px 14px; border-radius: 8px; font-weight: 600; }
+.btn.primary { background: var(--accent); color: #fff; }
+.stepcount { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .mem { grid-template-columns: 1fr; } .zone { min-height: 0; } }
+
+pre { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-family: var(--font-mono); font-size: .88rem; line-height: 1.65; }
+.kw { color: #7fb6ff; } .ty { color: #f0b46a; } .st { color: #9be39b; } .cm { color: #7d8a9c; font-style: italic; } .an { color: #e39be3; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 600px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; background: var(--accent-soft); }
+td:first-child { font-weight: 600; }
+
+.traps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.trap { display: grid; gap: 8px; align-content: start; }
+.trap pre { font-size: .8rem; padding: 12px; }
+
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .versus { grid-template-columns: 1fr; } }
+.versus .card { display: grid; gap: 8px; align-content: start; }
+.tag { font-family: var(--font-mono); font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; justify-self: start; }
+.tag.bad { background: color-mix(in srgb, var(--bad) 15%, var(--surface)); color: var(--bad); }
+.tag.good { background: color-mix(in srgb, var(--good) 15%, var(--surface)); color: var(--good); }
+
+.q { display: grid; gap: 10px; }
+.opts { display: grid; gap: 6px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 12px; border-radius: 8px; }
+.opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+.fb { font-size: .9rem; color: var(--muted); }
+.score { font-family: var(--font-mono); font-weight: 600; }
+ol.apuntes { padding-left: 1.4em; display: grid; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .box, .sim-code .ln { transition: none; }
+  .box.new { animation: none; }
+}
+@media (max-width: 480px) { body { font-size: 16px; } .card { padding: 14px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <span class="kicker">Clase 2 de 16 · Fase 1 · Semana 2</span>
+  <h1>Programación Orientada a Objetos</h1>
+  <p class="lead">Ya usaste objetos sin saberlo: <code>String</code>, <code>Scanner</code>, los arreglos. Hoy aprendes a diseñar los tuyos, y vas a ver qué pasa en la memoria de la JVM cuando escribes <code>new</code> o llamas a un método.</p>
+  <div class="meta"><span class="chip">⏱ ~50 min de lectura</span><span class="chip">🧪 2 simuladores de memoria</span><span class="chip">🎯 Quiz de 7 preguntas</span><span class="chip">📡 Ejemplos con sensores IoT</span></div>
+</header>
+
+<section aria-labelledby="h-obj">
+  <h2 id="h-obj">Al terminar esta clase podrás…</h2>
+  <ul>
+    <li>Explicar los 4 pilares de la POO con ejemplos de Java, no con definiciones de memoria.</li>
+    <li>Dibujar qué pasa en el <strong>stack</strong> y en el <strong>heap</strong> cuando haces <code>new</code>.</li>
+    <li>Explicar cómo decide la JVM qué método ejecutar cuando hay polimorfismo (<em>dynamic dispatch</em>).</li>
+    <li>Elegir entre clase abstracta, interfaz, <code>record</code> y <code>enum</code>.</li>
+    <li>Decidir cuándo usar herencia y cuándo composición.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-hist">
+  <span class="kicker">01 · Historia</span>
+  <h2 id="h-hist">De simular barcos a programar el mundo</h2>
+  <p>La POO no nació como "buena práctica". Nació de un problema concreto: <strong>simular</strong> sistemas con muchas piezas que se comportan de forma parecida pero no igual.</p>
+  <ol class="timeline">
+    <li><span class="year">1967</span> · <strong>Simula 67</strong> (Noruega). Ole-Johan Dahl y Kristen Nygaard querían simular barcos en un puerto y crearon las ideas de <em>clase</em>, <em>objeto</em> y <em>herencia</em>.</li>
+    <li><span class="year">1972</span> · <strong>Smalltalk</strong> (Xerox PARC). Alan Kay acuña el término "orientado a objetos": objetos que se mandan <em>mensajes</em> entre sí, como células.</li>
+    <li><span class="year">1985</span> · <strong>C++</strong>. Bjarne Stroustrup, que había usado Simula, agrega clases a C. Por eso en C++ los métodos no son virtuales a menos que tú lo pidas: no quería costos ocultos.</li>
+    <li><span class="year">1995</span> · <strong>Java</strong> simplifica C++: sin herencia múltiple de clases, con interfaces, y con todos los métodos virtuales por defecto.</li>
+    <li><span class="year">2014–2021</span> · Java moderno toma ideas de la programación funcional: lambdas (Java 8), <code>record</code> (Java 16) y clases <code>sealed</code> (Java 17).</li>
+  </ol>
+  <p class="note"><strong>Conexión con tu Telemetría IoT:</strong> el problema original de Simula es el tuyo. Tendrás muchos sensores (temperatura, humedad, movimiento) que comparten cosas (un id, una ubicación, una lectura) pero miden distinto. Eso es POO en estado puro.</p>
+</section>
+
+<section aria-labelledby="h-pil">
+  <span class="kicker">02 · Los 4 pilares</span>
+  <h2 id="h-pil">Cada pilar resuelve un problema</h2>
+  <p>En entrevistas te preguntan los 4 pilares. La mala respuesta es recitar definiciones; la buena es decir <strong>qué problema resuelve cada uno</strong>.</p>
+  <div class="pillars">
+    <div class="card pillar"><h3>🔒 Encapsulamiento</h3><p class="q">Problema: cualquiera puede romper tus datos.</p><p>Los atributos son <code>private</code> y solo se cambian mediante métodos que <strong>validan</strong>. Un sensor nunca debería tener una temperatura de -500 °C.</p></div>
+    <div class="card pillar"><h3>🧬 Herencia</h3><p class="q">Problema: repetir el mismo código en clases parecidas.</p><p>Una <code>SensorTemperatura</code> <em>es un</em> <code>Sensor</code> y hereda su id y su ubicación con <code>extends</code>.</p></div>
+    <div class="card pillar"><h3>🎭 Polimorfismo</h3><p class="q">Problema: llenar el código de <code>if (tipo == ...)</code>.</p><p>Tratas a todos como <code>Sensor</code> y cada uno responde a <code>leer()</code> a su manera. Agregar un tipo nuevo no obliga a tocar el código existente.</p></div>
+    <div class="card pillar"><h3>🧩 Abstracción</h3><p class="q">Problema: demasiados detalles a la vez.</p><p>Defines <strong>qué</strong> hace algo (una interfaz o una clase abstracta) sin decir <strong>cómo</strong>. A tu API no le importa si la lectura viene de un ESP32 o de un archivo CSV.</p></div>
+  </div>
+
+<pre aria-label="Ejemplo completo con los 4 pilares"><span class="cm">// Abstracción: nadie puede crear un "Sensor" genérico, solo tipos concretos</span>
+<span class="kw">public abstract class</span> <span class="ty">Sensor</span> {
+    <span class="kw">private final</span> <span class="ty">String</span> id;          <span class="cm">// Encapsulamiento: private + final</span>
+    <span class="kw">private</span> <span class="ty">String</span> ubicacion;
+
+    <span class="kw">protected</span> <span class="ty">Sensor</span>(<span class="ty">String</span> id, <span class="ty">String</span> ubicacion) {
+        <span class="kw">if</span> (id == <span class="kw">null</span> || id.isBlank())
+            <span class="kw">throw new</span> <span class="ty">IllegalArgumentException</span>(<span class="st">"El id es obligatorio"</span>);
+        <span class="kw">this</span>.id = id;
+        <span class="kw">this</span>.ubicacion = ubicacion;
+    }
+
+    <span class="kw">public</span> <span class="ty">String</span> getId() { <span class="kw">return</span> id; }   <span class="cm">// sin setter: el id no cambia</span>
+
+    <span class="kw">public abstract double</span> leer();          <span class="cm">// cada tipo de sensor lo implementa</span>
+}
+
+<span class="cm">// Herencia: SensorTemperatura ES UN Sensor</span>
+<span class="kw">public class</span> <span class="ty">SensorTemperatura</span> <span class="kw">extends</span> <span class="ty">Sensor</span> {
+    <span class="kw">public</span> <span class="ty">SensorTemperatura</span>(<span class="ty">String</span> id, <span class="ty">String</span> ubicacion) {
+        <span class="kw">super</span>(id, ubicacion);                 <span class="cm">// llama al constructor del padre</span>
+    }
+
+    <span class="an">@Override</span>                                  <span class="cm">// Polimorfismo: su propia versión de leer()</span>
+    <span class="kw">public double</span> leer() { <span class="kw">return</span> 24.5; }  <span class="cm">// después vendrá del ESP32 de verdad</span>
+}</pre>
+</section>
+
+<section aria-labelledby="h-sim">
+  <span class="kicker">03 · Bajo el capó</span>
+  <h2 id="h-sim">Simulador: ¿qué pasa en la memoria de la JVM?</h2>
+  <p>Elige un escenario y avanza paso a paso. La línea resaltada es la que se está ejecutando. Mira las tres zonas: el <strong>stack</strong> guarda las variables locales de cada método, el <strong>heap</strong> guarda los objetos, y el <strong>área de métodos</strong> guarda la información de cada clase, cargada una sola vez.</p>
+  <div class="card sim">
+    <div class="tabs" role="tablist" aria-label="Escenario">
+      <button class="tab" role="tab" aria-selected="true" data-s="nuevo" id="tab-nuevo">1 · ¿Qué hace <code>new</code>?</button>
+      <button class="tab" role="tab" aria-selected="false" data-s="poli" id="tab-poli">2 · Polimorfismo (dynamic dispatch)</button>
+      <button class="tab" role="tab" aria-selected="false" data-s="ref" id="tab-ref">3 · Dos variables, un objeto</button>
+    </div>
+    <pre class="sim-code" id="simcode" aria-label="Código del escenario"></pre>
+    <div class="mem">
+      <div class="zone"><h4>Stack (main)</h4><div id="z-stack" style="display:grid;gap:8px"></div></div>
+      <div class="zone"><h4>Heap</h4><div id="z-heap" style="display:grid;gap:8px"></div></div>
+      <div class="zone"><h4>Área de métodos</h4><div id="z-meta" style="display:grid;gap:8px"></div></div>
+    </div>
+    <p class="caption" id="simcap" aria-live="polite"></p>
+    <div class="controls">
+      <button class="btn" id="sprev">← Anterior</button>
+      <button class="btn primary" id="snext">Siguiente →</button>
+      <button class="btn" id="sreset">↺ Reiniciar</button>
+      <span class="stepcount" id="scount"></span>
+    </div>
+  </div>
+  <p class="note"><strong>Conexión con Compiladores:</strong> la tabla de métodos que ves en el escenario 2 es la <strong>vtable</strong> (<em>virtual method table</em>). C++ la usa solo para métodos <code>virtual</code>; Java la usa para todos los métodos de instancia, salvo los <code>private</code>, <code>static</code> y <code>final</code>, que se resuelven al compilar. Y el JIT de la Clase 1 hace algo muy listo: si ve que en la práctica <code>s</code> siempre es <code>SensorTemperatura</code>, elimina la búsqueda en la vtable y hasta mete el código del método en línea (<em>inlining</em>).</p>
+</section>
+
+<section aria-labelledby="h-comp">
+  <span class="kicker">04 · Comparación</span>
+  <h2 id="h-comp">POO en Python, C++ y Java</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Concepto</th><th>Python</th><th>C++</th><th>Java</th></tr></thead>
+    <tbody>
+      <tr><td>Constructor</td><td><code>__init__(self, ...)</code></td><td><code>Sensor(...)</code></td><td><code>Sensor(...)</code>, sin tipo de retorno</td></tr>
+      <tr><td>Referencia al objeto</td><td><code>self</code> (explícito)</td><td><code>this</code> (puntero)</td><td><code>this</code> (implícito; úsalo cuando hay nombres repetidos)</td></tr>
+      <tr><td>Privado</td><td><code>_nombre</code> (solo convención)</td><td><code>private:</code></td><td><code>private</code>, revisado por el compilador</td></tr>
+      <tr><td>Métodos virtuales</td><td>Todos</td><td>Solo si pones <code>virtual</code></td><td><strong>Todos</strong> por defecto; <code>final</code> lo impide</td></tr>
+      <tr><td>Herencia</td><td>Múltiple</td><td>Múltiple</td><td><strong>Una</strong> clase + muchas interfaces</td></tr>
+      <tr><td>"Contrato" sin código</td><td><code>ABC</code> / <code>Protocol</code></td><td>Clase con métodos virtuales puros</td><td><code>interface</code></td></tr>
+      <tr><td>Llamar al padre</td><td><code>super().__init__()</code></td><td><code>: Base(...)</code></td><td><code>super(...)</code>, debe ir en la primera línea</td></tr>
+      <tr><td>Destructor</td><td><code>__del__</code> (raro)</td><td><code>~Sensor()</code></td><td><strong>No existe</strong>: el recolector de basura libera la memoria</td></tr>
+      <tr><td>Imprimir el objeto</td><td><code>__str__</code></td><td><code>operator&lt;&lt;</code></td><td>Sobrescribir <code>toString()</code></td></tr>
+      <tr><td>Comparar contenido</td><td><code>__eq__</code></td><td><code>operator==</code></td><td>Sobrescribir <code>equals()</code> <strong>y</strong> <code>hashCode()</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><strong>¿Te acuerdas de <code>[I@1b6d3586</code> en el ejercicio 5?</strong> Todas las clases heredan de <code>Object</code>, y el <code>toString()</code> de <code>Object</code> imprime <em>nombre de clase + @ + hash</em>. Por eso tus clases van a imprimir algo así hasta que sobrescribas <code>toString()</code>.</p>
+</section>
+
+<section aria-labelledby="h-tools">
+  <span class="kicker">05 · Herramientas</span>
+  <h2 id="h-tools">Clase abstracta, interfaz, record o enum: ¿cuál uso?</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Herramienta</th><th>Úsala cuando…</th><th>Ejemplo en Telemetría IoT</th></tr></thead>
+    <tbody>
+      <tr><td><code>abstract class</code></td><td>Varias clases <strong>son</strong> lo mismo y comparten <strong>estado y código</strong></td><td><code>Sensor</code>: todos tienen id, ubicación y validaciones</td></tr>
+      <tr><td><code>interface</code></td><td>Clases sin relación comparten una <strong>capacidad</strong></td><td><code>Alertable</code>: un sensor, una batería o la conexión wifi pueden generar alertas</td></tr>
+      <tr><td><code>record</code></td><td>Solo <strong>cargas datos</strong> inmutables, sin lógica complicada</td><td><code>Lectura(String sensorId, double valor, Instant fecha)</code></td></tr>
+      <tr><td><code>enum</code></td><td>Hay un conjunto <strong>fijo y conocido</strong> de valores</td><td><code>Unidad { CELSIUS, PORCENTAJE, LUX }</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+<pre aria-label="Ejemplos de record, enum e interface"><span class="cm">// record: Java genera el constructor, los getters, equals, hashCode y toString</span>
+<span class="kw">public record</span> <span class="ty">Lectura</span>(<span class="ty">String</span> sensorId, <span class="kw">double</span> valor, <span class="ty">Unidad</span> unidad) { }
+
+<span class="cm">// enum: los enums de Java son clases y pueden tener atributos y métodos</span>
+<span class="kw">public enum</span> <span class="ty">Unidad</span> {
+    CELSIUS(<span class="st">"°C"</span>), PORCENTAJE(<span class="st">"%"</span>), LUX(<span class="st">"lx"</span>);
+    <span class="kw">private final</span> <span class="ty">String</span> simbolo;
+    <span class="ty">Unidad</span>(<span class="ty">String</span> simbolo) { <span class="kw">this</span>.simbolo = simbolo; }
+    <span class="kw">public</span> <span class="ty">String</span> getSimbolo() { <span class="kw">return</span> simbolo; }
+}
+
+<span class="cm">// interface: un contrato; quien la implementa promete tener estos métodos</span>
+<span class="kw">public interface</span> <span class="ty">Alertable</span> {
+    <span class="kw">boolean</span> hayAlerta();
+    <span class="kw">default</span> <span class="ty">String</span> mensajeAlerta() { <span class="kw">return</span> <span class="st">"Revisar dispositivo"</span>; }  <span class="cm">// default: implementación opcional</span>
+}</pre>
+</section>
+
+<section aria-labelledby="h-comp2">
+  <span class="kicker">06 · Diseño</span>
+  <h2 id="h-comp2">Herencia vs. composición: "es un" vs. "tiene un"</h2>
+  <p>El error más común de quien empieza con POO es usar herencia para <strong>reutilizar código</strong>. La regla: usa herencia solo si la frase "<em>X es un Y</em>" es verdad <strong>siempre</strong>. Si lo correcto es "<em>X tiene un Y</em>", usa composición: un atributo.</p>
+  <div class="versus">
+    <div class="card"><span class="tag bad">❌ Herencia mal usada</span>
+<pre><span class="kw">class</span> <span class="ty">Esp32</span> <span class="kw">extends</span> <span class="ty">SensorTemperatura</span> { }
+<span class="cm">// "Un ESP32 ES UN sensor de temperatura"... ¿y si</span>
+<span class="cm">//  le conectas 3 sensores distintos?</span></pre>
+      <p>El ESP32 queda amarrado a un solo tipo de sensor, y se rompe en cuanto el hardware real cambia.</p></div>
+    <div class="card"><span class="tag good">✅ Composición</span>
+<pre><span class="kw">class</span> <span class="ty">Esp32</span> {
+    <span class="kw">private final</span> <span class="ty">String</span> mac;
+    <span class="kw">private final</span> <span class="ty">List</span>&lt;<span class="ty">Sensor</span>&gt; sensores;  <span class="cm">// TIENE sensores</span>
+}</pre>
+      <p>Un ESP32 <strong>tiene</strong> sensores. Puedes conectarle los que quieras, de cualquier tipo, sin cambiar la clase.</p></div>
+  </div>
+  <p class="note">Esta regla viene del libro <em>Design Patterns</em> (1994), y se resume como <em>"favor composition over inheritance"</em>. En entrevistas de diseño la mencionan mucho.</p>
+</section>
+
+<section aria-labelledby="h-traps">
+  <span class="kicker">07 · Cuidado</span>
+  <h2 id="h-traps">6 trampas de POO en Java</h2>
+  <div class="traps">
+    <div class="card trap"><h3>1 · Olvidar <code>@Override</code></h3>
+<pre><span class="kw">public double</span> leeer() { ... }  <span class="cm">// typo</span>
+<span class="cm">// No sobrescribe nada: crea un método NUEVO.</span>
+<span class="cm">// Con @Override el compilador te avisa.</span></pre>
+      <p>Pon siempre <code>@Override</code>. Convierte un bug silencioso en un error de compilación.</p></div>
+    <div class="card trap"><h3>2 · <code>equals</code> sin <code>hashCode</code></h3>
+<pre>s1.equals(s2)  <span class="cm">// true (lo sobrescribiste)</span>
+set.add(s1);
+set.contains(s2) <span class="cm">// false 😱</span></pre>
+      <p><code>HashSet</code> y <code>HashMap</code> buscan primero por <code>hashCode()</code>. Si sobrescribes uno, sobrescribe el otro. Los <code>record</code> lo hacen por ti.</p></div>
+    <div class="card trap"><h3>3 · <code>static</code> donde no va</h3>
+<pre><span class="kw">class</span> <span class="ty">Sensor</span> {
+  <span class="kw">static</span> <span class="ty">String</span> id;  <span class="cm">// 😱 compartido</span>
+}
+<span class="cm">// Todos los sensores tienen el MISMO id</span></pre>
+      <p><code>static</code> pertenece a la <strong>clase</strong>, no a cada objeto. Úsalo para constantes y contadores globales, no para datos de cada objeto.</p></div>
+    <div class="card trap"><h3>4 · Getters que filtran tu estado</h3>
+<pre><span class="kw">public</span> <span class="kw">double</span>[] getLecturas() {
+  <span class="kw">return</span> lecturas; <span class="cm">// 😱</span>
+}
+obj.getLecturas()[0] = -999;</pre>
+      <p>Es tu experimento del ejercicio 2: regresas la referencia al arreglo interno y cualquiera lo modifica. Regresa una <strong>copia</strong>: <code>lecturas.clone()</code> o <code>List.copyOf(...)</code>.</p></div>
+    <div class="card trap"><h3>5 · <code>super(...)</code> no va primero</h3>
+<pre><span class="kw">public</span> <span class="ty">SensorTemperatura</span>(<span class="ty">String</span> id) {
+  validar(id);
+  <span class="kw">super</span>(id, <span class="st">"lab"</span>); <span class="cm">// ❌ (antes de Java 25)</span>
+}</pre>
+      <p>El padre se construye antes que el hijo. Java 25 ya permite algunas instrucciones antes de <code>super(...)</code>, pero vas a ver muchísimo código que no, así que ponlo primero.</p></div>
+    <div class="card trap"><h3>6 · Comparar objetos con <code>==</code></h3>
+<pre><span class="kw">new</span> <span class="ty">Lectura</span>(<span class="st">"t1"</span>, 20, CELSIUS)
+  == <span class="kw">new</span> <span class="ty">Lectura</span>(<span class="st">"t1"</span>, 20, CELSIUS)
+<span class="cm">// false: son 2 objetos distintos</span></pre>
+      <p>Igual que con <code>String</code>: <code>==</code> compara referencias. Para el contenido, <code>.equals()</code>. Con <code>enum</code> sí puedes usar <code>==</code>, porque cada valor existe una sola vez.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-quiz">
+  <span class="kicker">08 · Comprueba</span>
+  <h2 id="h-quiz">Quiz</h2>
+  <p>Contesta sin ver arriba. <span class="score" id="score">0 / 7</span></p>
+  <div id="quiz" style="display:grid;gap:14px"></div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <span class="kicker">09 · Para tus apuntes</span>
+  <h2 id="h-notes">Resumen en 10 líneas</h2>
+  <div class="card">
+  <ol class="apuntes">
+    <li>POO nace en Simula 67 para <strong>simular</strong> sistemas con muchas piezas parecidas.</li>
+    <li>Encapsulamiento: atributos <code>private</code> y métodos que validan.</li>
+    <li>Herencia (<code>extends</code>): solo si "X <strong>es un</strong> Y" siempre. Si no, composición ("<strong>tiene un</strong>").</li>
+    <li>Polimorfismo: la JVM elige el método según la clase <strong>real</strong> del objeto, no según el tipo de la variable (vtable).</li>
+    <li><code>new</code>: reserva memoria en el heap, pone los valores por defecto, ejecuta el constructor y regresa una referencia.</li>
+    <li>Variables locales y referencias en el <strong>stack</strong>; objetos en el <strong>heap</strong>; información de las clases en el <strong>área de métodos</strong>.</li>
+    <li>Clase abstracta = estado y código compartidos. Interfaz = una capacidad. <code>record</code> = datos. <code>enum</code> = valores fijos.</li>
+    <li>Siempre <code>@Override</code>. Si sobrescribes <code>equals</code>, también <code>hashCode</code>.</li>
+    <li><code>static</code> = de la clase; sin <code>static</code> = de cada objeto.</li>
+    <li>Nunca regreses una referencia a tu estado interno mutable: regresa una copia.</li>
+  </ol>
+  </div>
+  <p class="note"><strong>Siguiente paso:</strong> abre <code>semana-02/README.md</code>. Empiezas con ejercicios cortos de POO y el sábado arrancas <strong>Telemetría IoT</strong> en su propio repo.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Simulador de memoria ----------
+  // Cada paso: linea activa, contenido de stack/heap/meta y explicación.
+  const B = (title, rows, cls) => ({ title, rows: rows || [], cls: cls || "" });
+  const scen = {
+    nuevo: {
+      code: [
+        'Sensor t = new SensorTemperatura("T-01", "Cocina");',
+        'double v = t.leer();'
+      ],
+      steps: [
+        { line: 0, stack: [], heap: [], meta: [],
+          cap: "Antes de ejecutar nada, el stack de <code>main</code> está vacío y el heap todavía no tiene ningún sensor." },
+        { line: 0, stack: [], heap: [], meta: [B("SensorTemperatura", [["extends", "Sensor"], ["campos", "id, ubicacion"], ["métodos", "leer(), getId()"]], "new")],
+          cap: "<strong>Paso 1 · Carga de clase.</strong> Es la primera vez que se usa <code>SensorTemperatura</code>, así que la JVM lee su <code>.class</code> y guarda su información en el área de métodos. Esto pasa <strong>una sola vez</strong>, sin importar cuántos sensores crees." },
+        { line: 0, stack: [], heap: [B("objeto #A1 · SensorTemperatura", [["header", "clase → SensorTemperatura"], ["id", "null"], ["ubicacion", "null"]], "new")], meta: [B("SensorTemperatura", [["extends", "Sensor"], ["métodos", "leer(), getId()"]])],
+          cap: "<strong>Paso 2 · Reserva de memoria.</strong> <code>new</code> pide espacio en el heap. Todos los campos empiezan con su valor por defecto (<code>null</code>, <code>0</code>, <code>false</code>), por eso en Java nunca hay basura sin inicializar como en C++. El <em>header</em> guarda a qué clase pertenece el objeto." },
+        { line: 0, stack: [], heap: [B("objeto #A1 · SensorTemperatura", [["header", "clase → SensorTemperatura"], ["id", "\"T-01\""], ["ubicacion", "\"Cocina\""]], "hl")], meta: [B("SensorTemperatura", [["extends", "Sensor"], ["métodos", "leer(), getId()"]])],
+          cap: "<strong>Paso 3 · Constructor.</strong> Se ejecuta <code>SensorTemperatura(...)</code>, que primero llama a <code>super(...)</code>: el constructor de <code>Sensor</code> valida el id y asigna los campos. El constructor <strong>no crea</strong> el objeto; lo <strong>inicializa</strong>. La memoria ya existía desde el paso 2." },
+        { line: 0, stack: [B("t", [["tipo", "Sensor"], ["valor", "→ #A1"]], "new")], heap: [B("objeto #A1 · SensorTemperatura", [["header", "clase → SensorTemperatura"], ["id", "\"T-01\""], ["ubicacion", "\"Cocina\""]])], meta: [B("SensorTemperatura", [["extends", "Sensor"], ["métodos", "leer(), getId()"]])],
+          cap: "<strong>Paso 4 · Referencia.</strong> <code>new</code> regresa la <strong>referencia</strong> (#A1) y se guarda en la variable <code>t</code>, que vive en el stack. Fíjate que la variable es de tipo <code>Sensor</code> pero el objeto es <code>SensorTemperatura</code>. Esa diferencia es la clave del escenario 2." },
+        { line: 1, stack: [B("t", [["tipo", "Sensor"], ["valor", "→ #A1"]]), B("v", [["tipo", "double"], ["valor", "24.5"]], "new")], heap: [B("objeto #A1 · SensorTemperatura", [["header", "clase → SensorTemperatura"], ["id", "\"T-01\""], ["ubicacion", "\"Cocina\""]])], meta: [B("SensorTemperatura", [["extends", "Sensor"], ["métodos", "leer(), getId()"]])],
+          cap: "<code>double</code> es primitivo, así que <code>v</code> guarda el <strong>valor</strong> directamente en el stack, sin objeto en el heap. Cuando <code>main</code> termine, el stack se libera. El objeto #A1 se queda en el heap hasta que el recolector de basura vea que ya nadie lo referencia." }
+      ]
+    },
+    poli: {
+      code: [
+        'Sensor[] sensores = { new SensorTemperatura("T-01", "Cocina"),',
+        '                      new SensorHumedad("H-01", "Baño") };',
+        'for (Sensor s : sensores) {',
+        '    System.out.println(s.leer());',
+        '}'
+      ],
+      steps: [
+        { line: 0, stack: [B("sensores", [["tipo", "Sensor[]"], ["valor", "→ #B0"]], "new")],
+          heap: [B("#B0 · Sensor[2]", [["[0]", "→ #T1"], ["[1]", "→ #H1"]], "new"), B("#T1 · SensorTemperatura", [["header", "→ SensorTemperatura"]], "new"), B("#H1 · SensorHumedad", [["header", "→ SensorHumedad"]], "new")],
+          meta: [B("vtable SensorTemperatura", [["getId()", "Sensor.getId"], ["leer()", "SensorTemperatura.leer"]]), B("vtable SensorHumedad", [["getId()", "Sensor.getId"], ["leer()", "SensorHumedad.leer"]])],
+          cap: "Un arreglo de <code>Sensor</code> que guarda <strong>referencias</strong> a dos objetos de clases distintas. Cada clase tiene en el área de métodos su <strong>vtable</strong>: una tabla que dice qué código ejecutar para cada método. <code>getId()</code> se hereda (apunta a <code>Sensor</code>); <code>leer()</code> es distinto en cada una." },
+        { line: 3, stack: [B("sensores", [["valor", "→ #B0"]]), B("s", [["tipo", "Sensor"], ["valor", "→ #T1"]], "new")],
+          heap: [B("#B0 · Sensor[2]", [["[0]", "→ #T1"], ["[1]", "→ #H1"]]), B("#T1 · SensorTemperatura", [["header", "→ SensorTemperatura"]], "hl"), B("#H1 · SensorHumedad", [["header", "→ SensorHumedad"]], "dim")],
+          meta: [B("vtable SensorTemperatura", [["getId()", "Sensor.getId"], ["leer()", "SensorTemperatura.leer ✔"]], "hl"), B("vtable SensorHumedad", [["leer()", "SensorHumedad.leer"]], "dim")],
+          cap: "<strong>Primera vuelta.</strong> El compilador solo sabe que <code>s</code> es un <code>Sensor</code>. En tiempo de ejecución, la JVM: (1) sigue la referencia hasta #T1, (2) lee su <em>header</em> → SensorTemperatura, (3) busca <code>leer()</code> en <strong>esa</strong> vtable y (4) ejecuta <code>SensorTemperatura.leer</code>. Eso es el <strong>dynamic dispatch</strong>." },
+        { line: 3, stack: [B("sensores", [["valor", "→ #B0"]]), B("s", [["tipo", "Sensor"], ["valor", "→ #H1"]], "new")],
+          heap: [B("#B0 · Sensor[2]", [["[0]", "→ #T1"], ["[1]", "→ #H1"]]), B("#T1 · SensorTemperatura", [["header", "→ SensorTemperatura"]], "dim"), B("#H1 · SensorHumedad", [["header", "→ SensorHumedad"]], "hl")],
+          meta: [B("vtable SensorTemperatura", [["leer()", "SensorTemperatura.leer"]], "dim"), B("vtable SensorHumedad", [["getId()", "Sensor.getId"], ["leer()", "SensorHumedad.leer ✔"]], "hl")],
+          cap: "<strong>Segunda vuelta.</strong> La <strong>misma línea</strong> de código, <code>s.leer()</code>, ahora ejecuta <code>SensorHumedad.leer</code>, porque el header del objeto dice otra clase. Si mañana agregas <code>SensorLuz</code>, este ciclo funciona <strong>sin cambiar una sola línea</strong>. Ese es el valor real del polimorfismo." }
+      ]
+    },
+    ref: {
+      code: [
+        'SensorTemperatura a = new SensorTemperatura("T-01", "Cocina");',
+        'SensorTemperatura b = a;',
+        'b.setUbicacion("Sala");',
+        'System.out.println(a.getUbicacion());   // ¿?',
+        'a = null;   b = null;'
+      ],
+      steps: [
+        { line: 0, stack: [B("a", [["valor", "→ #A1"]], "new")], heap: [B("#A1 · SensorTemperatura", [["id", "\"T-01\""], ["ubicacion", "\"Cocina\""]], "new")], meta: [],
+          cap: "Un objeto en el heap y una referencia <code>a</code> en el stack, como en el escenario 1." },
+        { line: 1, stack: [B("a", [["valor", "→ #A1"]]), B("b", [["valor", "→ #A1"]], "new")], heap: [B("#A1 · SensorTemperatura", [["id", "\"T-01\""], ["ubicacion", "\"Cocina\""]], "hl")], meta: [],
+          cap: "<code>b = a</code> <strong>no copia el objeto</strong>: copia la <strong>referencia</strong>. Ahora hay dos variables y <strong>un solo</strong> objeto. Es lo mismo que pasaba en tu experimento del ejercicio 2 al pasar el arreglo a <code>modificar()</code>." },
+        { line: 2, stack: [B("a", [["valor", "→ #A1"]]), B("b", [["valor", "→ #A1"]])], heap: [B("#A1 · SensorTemperatura", [["id", "\"T-01\""], ["ubicacion", "\"Sala\""]], "new")], meta: [],
+          cap: "Cambias la ubicación <strong>a través de <code>b</code></strong>, pero modificas el objeto compartido." },
+        { line: 3, stack: [B("a", [["valor", "→ #A1"]], "hl"), B("b", [["valor", "→ #A1"]])], heap: [B("#A1 · SensorTemperatura", [["id", "\"T-01\""], ["ubicacion", "\"Sala\""]], "hl")], meta: [],
+          cap: "Por eso <code>a.getUbicacion()</code> imprime <strong>\"Sala\"</strong>. Este tipo de bug (<em>aliasing</em>) es muy común: alguien modifica un objeto que otra parte del programa creía suyo. Es una de las razones por las que existen los <code>record</code> y los objetos inmutables." },
+        { line: 4, stack: [B("a", [["valor", "null"]]), B("b", [["valor", "null"]])], heap: [B("#A1 · SensorTemperatura (sin referencias)", [["id", "\"T-01\""], ["ubicacion", "\"Sala\""]], "dim")], meta: [],
+          cap: "Ya nadie apunta a #A1: es <strong>basura</strong>. No hay <code>delete</code>; el recolector de basura lo detecta y libera esa memoria cuando le convenga. Ese es el costo y el beneficio de Java frente a C++: no tienes fugas por olvidar <code>delete</code>, pero no controlas <strong>cuándo</strong> se libera." }
+      ]
+    }
+  };
+
+  let cur = "nuevo", st = 0;
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function boxes(list) {
+    if (!list.length) return '<span style="color:var(--muted);font-size:.85rem">(vacío)</span>';
+    return list.map(b => '<div class="box ' + b.cls + '"><span class="t">' + esc(b.title) + '</span>' +
+      b.rows.map(r => '<div class="row"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join("") + '</div>').join("");
+  }
+  function renderSim() {
+    const s = scen[cur], step = s.steps[st];
+    $("simcode").innerHTML = s.code.map((l, i) => '<span class="ln' + (i === step.line ? " on" : "") + '">' + esc(l) + '</span>').join("");
+    $("z-stack").innerHTML = boxes(step.stack);
+    $("z-heap").innerHTML = boxes(step.heap);
+    $("z-meta").innerHTML = boxes(step.meta);
+    $("simcap").innerHTML = step.cap;
+    $("scount").textContent = "Paso " + (st + 1) + " / " + s.steps.length;
+    $("sprev").disabled = st === 0;
+    $("snext").disabled = st === s.steps.length - 1;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.s === cur)));
+  }
+  $("snext").addEventListener("click", () => { if (st < scen[cur].steps.length - 1) { st++; renderSim(); } });
+  $("sprev").addEventListener("click", () => { if (st > 0) { st--; renderSim(); } });
+  $("sreset").addEventListener("click", () => { st = 0; renderSim(); });
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { cur = t.dataset.s; st = 0; renderSim(); }));
+  renderSim();
+
+  // ---------- Quiz ----------
+  const qs = [
+    { q: "Sensor s = new SensorHumedad(...); s.leer(); ¿Qué leer() se ejecuta?", o: ["El de Sensor, porque la variable es de tipo Sensor", "El de SensorHumedad, porque es la clase real del objeto", "Error de compilación"], a: 1, e: "Dynamic dispatch: la JVM mira el header del objeto, no el tipo de la variable." },
+    { q: "¿Qué hace exactamente el constructor?", o: ["Reserva la memoria del objeto", "Inicializa un objeto que new ya creó", "Libera la memoria anterior"], a: 1, e: "new reserva la memoria y pone valores por defecto; el constructor la inicializa." },
+    { q: "Un Esp32 con varios sensores conectados. ¿Qué diseño es mejor?", o: ["Esp32 extends Sensor", "Esp32 tiene un atributo List<Sensor>", "Sensor extends Esp32"], a: 1, e: "\"Tiene un\" → composición." },
+    { q: "Solo necesitas guardar (sensorId, valor, fecha) sin lógica. ¿Qué usas?", o: ["abstract class", "record", "interface"], a: 1, e: "record genera constructor, getters, equals, hashCode y toString, y es inmutable." },
+    { q: "Escribiste mal el nombre de un método al sobrescribirlo. ¿Qué te salva?", o: ["@Override", "final", "static"], a: 0, e: "Con @Override el compilador verifica que de verdad estás sobrescribiendo algo." },
+    { q: "b = a; b.setUbicacion(\"Sala\"); ¿Cuánto vale a.getUbicacion()?", o: ["La ubicación original", "\"Sala\"", "null"], a: 1, e: "b = a copia la referencia; los dos apuntan al mismo objeto." },
+    { q: "Sobrescribiste equals() pero no hashCode(). ¿Qué falla?", o: ["Nada", "Buscar el objeto en un HashSet o HashMap", "La compilación"], a: 1, e: "Las colecciones hash buscan primero por hashCode()." }
+  ];
+  let score = 0;
+  qs.forEach((item, qi) => {
+    const box = document.createElement("div"); box.className = "card q";
+    const h = document.createElement("h3"); h.textContent = (qi + 1) + ". " + item.q; box.appendChild(h);
+    const opts = document.createElement("div"); opts.className = "opts";
+    const fb = document.createElement("p"); fb.className = "fb"; fb.textContent = "Elige una opción.";
+    let done = false;
+    item.o.forEach((txt, oi) => {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = txt; b.id = "q" + qi + "o" + oi;
+      b.addEventListener("click", () => {
+        if (done) return; done = true;
+        if (oi === item.a) { b.classList.add("right"); score++; fb.textContent = "✅ Correcto. " + item.e; }
+        else { b.classList.add("wrong"); opts.children[item.a].classList.add("right"); fb.textContent = "❌ Casi. " + item.e; }
+        $("score").textContent = score + " / " + qs.length;
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(fb); $("quiz").appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
