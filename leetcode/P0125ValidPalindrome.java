@@ -10,11 +10,32 @@ public class P0125ValidPalindrome {
         return true;
     }
 
-    static void main(String[] args) {
+    public boolean isPalindromeV2(String s) {
+        int i = 0, j = s.length() - 1;
+        while (i <= j) {
+            if (!Character.isLetterOrDigit(s.charAt(i))) {
+                i++;
+                continue;
+            }
+            if (!Character.isLetterOrDigit(s.charAt(j))) {
+                j--;
+                continue;
+            }
+            if (Character.toLowerCase(s.charAt(i)) != Character.toLowerCase(s.charAt(j))) {
+                return false;
+            }
+            i++;
+            j--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
         P0125ValidPalindrome p = new P0125ValidPalindrome();
         String[] frases = {"A man, a plan, a canal: Panama", "race a car", " "};
         for (String s : frases) {
-            System.out.println(p.isPalindrome(s));
+            System.out.println("Versión 1: " + p.isPalindrome(s));
+            System.out.println("Versión 2: " + p.isPalindromeV2(s));
         }
     }
 }
@@ -22,4 +43,7 @@ public class P0125ValidPalindrome {
 /*
  * Tiempo: O(n), Espacio: O(n)
  * LeetCode: 13 ms mejor que el 30.97% (sospecho del uso de los métodos utilizados)
+ * Resultados de la versión 2
+ * Tiempo: O(n), Espacio O(1)
+ * LeetCode: 3 ms mejor que el 86.60%
  */
