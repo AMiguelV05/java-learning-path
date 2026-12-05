@@ -96,4 +96,5 @@ Al final tienes en GitHub un proyecto que puedes explicar de punta a punta en un
 - Si en 25 min no sale, ves la solución, la entiendes y **la vuelves a escribir sin verla al día siguiente**.
 
 ## Progreso
-- [ ] Semana 1: Clase 1 leída · JDK instalado · ejercicios semana 1
+- [x] **Semana 1** (16–30 nov): Clase 1 · JDK 25 + IntelliJ · Git/GitHub configurado · ejercicios 1–5 con code review. Tomó 2 semanas en vez de 1 (incluyó configurar el entorno y aprender commits atómicos). El desfase se absorbe en la Fase 3, que es más ligera por las fiestas.
+- [ ] **Semana 2** (1–6 dic): Clase 2 POO · LeetCode diario · ejercicios 1–3 · Telemetría IoT v0.1
