@@ -7,7 +7,6 @@ public class P0344ReverseString {
             s[i] = s[s.length - 1 - i];
             s[s.length - 1 - i] = temp;
         }
-        System.out.println(Arrays.toString(s));
     }
 
     public static void main(String[] args) {
@@ -15,6 +14,7 @@ public class P0344ReverseString {
         char[][] chars = {{'h', 'e', 'l', 'l', 'o'}, {'H', 'a', 'n', 'n', 'a'}, {'a', 'b'}, {'a'}, {' '}};
         for (char[] arr : chars) {
             sol.reverseString(arr);
+            System.out.println(Arrays.toString(arr));
         }
     }
 }
