@@ -45,4 +45,7 @@ public class P0121BestTimeStock {
  * Resultados de la versión 2
  * Tiempo: O(n), Espacio O(1)
  * LeetCode: 1 ms mejor que el 99.95%
+ * Invariante de lowestPrice:
+ * lowestPrice siempre guarda el precio mínimo encontrado hasta el día actual;
+ * actualizarlo antes de calcular la ganancia es seguro porque, si hay un nuevo mínimo, la diferencia será 0.
  * */

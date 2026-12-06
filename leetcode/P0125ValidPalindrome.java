@@ -46,4 +46,7 @@ public class P0125ValidPalindrome {
  * Resultados de la versión 2
  * Tiempo: O(n), Espacio O(1)
  * LeetCode: 3 ms mejor que el 86.60%
+ * Diferencias entre implementaciones:
+ * La v1 solo conserva caracteres ASCII (a-z y 0-9), mientras que la v2 utiliza Character.isLetterOrDigit(),
+ * que también reconoce letras y dígitos Unicode, como 'á'.
  */
