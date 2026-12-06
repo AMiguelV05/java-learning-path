@@ -9,7 +9,7 @@ public class P0704BinarySearch {
                 return mid;
             } else if (nums[mid] < target) {
                 left = mid + 1;
-            } else if (nums[mid] > target) {
+            } else {
                 right = mid - 1;
             }
         }
