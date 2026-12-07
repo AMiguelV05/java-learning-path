@@ -15,5 +15,7 @@ public class MainSwitch {
 
 /*
 * ¿Cuántas líneas se tuvieron que agregar/modificar para añadir la figura del triángulo?
-* 13 líneas extra en dos archivos diferentes
+* 16 líneas en tres archivos diferente; 7 lugares distintos, incluyendo modificar cómo se crean las figuras que ya existían
+* Debido a como está diseñada la solución, sin importar que figura queremos manejar, siempre tenemos que rellenar
+* los demás argumentos del constructor, lo que nos obliga a inventarnos datos innecesarios y aumenta la probabilidad de error al llamarle.
 * */
