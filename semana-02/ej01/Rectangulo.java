@@ -5,7 +5,7 @@ public class Rectangulo extends Figura {
     private final double alto;
 
     Rectangulo(double ancho, double alto) {
-        if (ancho <= 0 || alto <= 0) throw new IllegalArgumentException("Ancho y alto deben ser mayor que cero");
+        if (!(ancho > 0 || alto > 0)) throw new IllegalArgumentException("Ancho y alto deben ser mayor que cero");
         this.ancho = ancho;
         this.alto = alto;
     }
