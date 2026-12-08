@@ -23,8 +23,11 @@ public class P0088MergeSortedArray {
         int[][] nums2 = {{2, 4, 6}, {3}, {1, 2, 3, 5, 6}, {1, 2, 3}, {2, 5, 6}, {}, {1}};
         int[][] mN = {{3, 3}, {5, 1}, {1, 5}, {3, 3}, {3, 3}, {1, 0}, {0, 1}};
         for (int i = 0; i < nums1.length; i++) {
+            System.out.print(Arrays.toString(nums1[i]));
+
             solution.merge(nums1[i], mN[i][0], nums2[i], mN[i][1]);
-            System.out.println(Arrays.toString(nums1[i]) + Arrays.toString(nums2[i]) +
+
+            System.out.println(Arrays.toString(nums2[i]) +
                     "    ->    " + Arrays.toString(nums1[i]));
         }
     }
