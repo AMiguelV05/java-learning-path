@@ -44,5 +44,17 @@ public class MainPolimorfismo {
 }
 
 /*
+ * Si existen 10 métodos que utilizan switch para identificar los tipos de figuras y se agrega una nueva figura,
+ * es necesario modificar los 10 métodos para que reconozcan ese nuevo tipo.
+ * Si alguien olvida actualizar uno, puede provocar resultados incorrectos o errores.
+ * El principio abierto/cerrado establece que una clase debe estar abierta para extenderse, pero cerrada para modificarse.
+ * Cuando necesitamos agregar una nueva funcionalidad, lo ideal es poder hacerlo agregando nuevas clases o
+ * comportamientos sin tener que modificar el código que ya funciona.
+ *
+ * Parte A: al agregar el triángulo tuve que modificar varios archivos y lugares del código, incluyendo los métodos
+ * area() y perimetro(). 16 Líneas modificadas (nuevas y ya existentes)
+ * Parte B (polimorfismo): cada figura tiene su propia clase y se encarga de calcular su área y perímetro.
+ * Para agregar otra figura, basta con crear una nueva clase que implemente los métodos de Figura,
+ * sin modificar las clases existentes. (No líneas modificadas, solo una nueva clase agregada aprovechando lo que ya existía).
  *
  * */
