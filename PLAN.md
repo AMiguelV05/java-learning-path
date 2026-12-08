@@ -46,55 +46,68 @@ Al final tienes en GitHub un proyecto que puedes explicar de punta a punta en un
 
 ---
 
-## Fases
+## Fases (calendario reajustado el 5 dic 2026)
+
+> **Qué cambió respecto al original:** la semana 1 tomó dos semanas (incluyó configurar el entorno), así que todo se recorrió. Las dos semanas de entrevistas de fiestas se juntaron en una sola, y árboles y grafos pasaron al carril diario de LeetCode. El plan termina el **13 de marzo**, una semana después de lo previsto.
+>
+> **Regla:** si te llaman a una entrevista en cualquier momento, **se pausa el plan** y se prepara esa entrevista específica (la empresa, el tipo de preguntas y un simulacro).
 
 ### Fase 1 · Java desde C++ y Python (semanas 1–2)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 1 | 16–21 nov | Instalar JDK 25 + IntelliJ, JVM/JDK/JRE, tipos, `String`, control de flujo, métodos, arreglos, `Scanner` | Ejercicios semana 1 |
-| 2 | 23–28 nov | **POO:** clases, encapsulamiento, constructores, `static`, herencia, interfaces, polimorfismo, `record`, `enum` | Telemetría v0.1 (modelo de clases) |
+| 1 | 16–30 nov | Instalar JDK 25 + IntelliJ, JVM/JDK/JRE, tipos, `String`, control de flujo, métodos, arreglos, `Scanner` | Ejercicios semana 1 ✅ |
+| 2 | 1–12 dic | **POO:** clases, encapsulamiento, constructores, `static`, herencia, interfaces, polimorfismo, `record`, `enum` | Telemetría v0.1 (modelo de clases) |
 
-### Fase 2 · Java "de empresa" (semanas 3–5)
+#### Semana 2, día por día (7–12 dic)
+| Día | 🧠 LeetCode (30 min) | 🛠️ Tema / proyecto (90 min) |
+|---|---|---|
+| **Lun 7** | 26 · Remove Duplicates | Ej. 1 parte A: figuras con `switch` |
+| **Mar 8** | 88 · Merge Sorted Array | Ej. 1 parte B: polimorfismo + principio abierto/cerrado |
+| **Mié 9** | 283 · Move Zeroes | Ej. 2: `Bateria` encapsulada |
+| **Jue 10** | 167 · Two Sum II | Ej. 3: experimento `equals`/`hashCode`/`record` |
+| **Vie 11** | 977 · Squares of a Sorted Array | **Telemetría:** repo, `Unidad`, `Lectura`, `Sensor` y sus 3 hijos |
+| **Sáb 12** | Reescribir de memoria uno que te costó | **Telemetría:** `Esp32`, `Alertable`, `Main`, README con diagrama |
+
+### Fase 2 · Java "de empresa" (semanas 3–4)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 3 | 30 nov–5 dic | Excepciones, genéricos, colecciones (`List`, `Map`, `Set`, `Deque`) | Ejercicios + v0.1 terminada |
-| 4 | 7–12 dic | Lambdas, Streams, `Optional`, archivos (NIO) | Telemetría v0.2 |
-| 5 | 14–19 dic | Maven, JUnit 5, Git en equipo (ramas, PR, rebase, conventional commits) | v0.2 con pruebas y ramas |
+| 3 | 14–19 dic | Excepciones, genéricos, colecciones (`List`, `Map`, `Set`, `Deque`) + **tu propio HashMap** | Two Sum en O(n) |
+| 4 | 21–26 dic 🎄 | Lambdas, Streams, `Optional`, archivos (NIO). Semana más ligera | Telemetría v0.2 |
 
-### Fase 3 · Entrevistas técnicas (semanas 6–7, temporada de fiestas: más ligero)
+### Fase 3 · Entrevistas técnicas (semana 5, fiestas: ligera)
 | Semana | Fechas | Temas |
 |---|---|---|
-| 6 | 21–26 dic | Patrones de algoritmos: two pointers, sliding window, hash maps, pilas |
-| 7 | 28 dic–2 ene | Árboles, grafos (BFS/DFS), recursión, Big-O; simulacro de entrevista en inglés |
+| 5 | 28 dic–2 ene 🎆 | Patrones de algoritmos: two pointers, sliding window, hash maps, pilas; simulacro de entrevista en inglés |
 
-### Fase 4 · Backend con Spring Boot (semanas 8–11)
+### Fase 4 · Herramientas y backend con Spring Boot (semanas 6–10)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 8 | 4–9 ene | HTTP, REST, Spring Boot, inyección de dependencias | v0.3: primeros endpoints |
-| 9 | 11–16 ene | Validación, manejo de errores, capas (controller/service/repository) | v0.3 completa |
-| 10 | 18–23 ene | SQL, JPA/Hibernate, PostgreSQL / Oracle DB Free | v0.4 |
-| 11 | 25–30 ene | Pruebas de integración, documentación con OpenAPI/Swagger | v0.4 con pruebas |
+| 6 | 4–9 ene | Maven, JUnit 5, Git en equipo (ramas, PR, rebase, conventional commits) | v0.2 con pruebas y ramas |
+| 7 | 11–16 ene | Servidor HTTP a mano → HTTP, REST, Spring Boot, inyección de dependencias | v0.3: primeros endpoints |
+| 8 | 18–23 ene | Validación, manejo de errores, capas (controller/service/repository) | v0.3 completa |
+| 9 | 25–30 ene | SQL, JDBC → JPA/Hibernate, PostgreSQL / Oracle DB Free | v0.4 |
+| 10 | 1–6 feb | Pruebas de integración, documentación con OpenAPI/Swagger | v0.4 con pruebas |
 
-### Fase 5 · Nube e IoT (semanas 12–14)
+### Fase 5 · Nube e IoT (semanas 11–13)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 12 | 1–6 feb | Docker, docker-compose, GitHub Actions | v0.5 |
-| 13 | 8–13 feb | Oracle Cloud Free Tier: VM, redes, despliegue | v0.6 en línea |
-| 14 | 15–20 feb | ESP32 → HTTP/MQTT → tu API | v1.0 con hardware |
+| 11 | 8–13 feb | Docker, docker-compose, GitHub Actions | v0.5 |
+| 12 | 15–20 feb | Oracle Cloud Free Tier: VM, redes, despliegue | v0.6 en línea |
+| 13 | 22–27 feb | ESP32 → HTTP/MQTT → tu API | v1.0 con hardware |
 
-### Fase 6 · Pulir y destacar (semanas 15–16)
+### Fase 6 · Pulir y destacar (semanas 14–15)
 | Semana | Fechas | Temas |
 |---|---|---|
-| 15 | 22–27 feb | Concurrencia básica (hilos, `ExecutorService`), detección de anomalías, README profesional |
-| 16 | 1–6 mar | Revisión de CV y GitHub, simulacros de entrevista (técnica + conductual en inglés) |
+| 14 | 1–6 mar | Concurrencia básica (hilos, `ExecutorService`), detección de anomalías, README profesional |
+| 15 | 8–13 mar | Revisión de CV y GitHub, simulacros de entrevista (técnica + conductual en inglés) |
 
 ---
 
 ## Carril de algoritmos (30 min diarios desde la semana 2)
 - 1 problema por día en LeetCode o NeetCode, **siempre en Java**.
-- Orden: arreglos y hashing → two pointers → sliding window → pila → búsqueda binaria → listas ligadas → árboles → grafos → programación dinámica básica.
+- Orden: arreglos y hashing → two pointers → sliding window → pila → búsqueda binaria → listas ligadas → árboles → grafos → programación dinámica básica. Árboles y grafos se ven aquí, en el carril diario.
 - Si en 25 min no sale, ves la solución, la entiendes y **la vuelves a escribir sin verla al día siguiente**.
 
 ## Progreso
-- [x] **Semana 1** (16–30 nov): Clase 1 · JDK 25 + IntelliJ · Git/GitHub configurado · ejercicios 1–5 con code review. Tomó 2 semanas en vez de 1 (incluyó configurar el entorno y aprender commits atómicos). El desfase se absorbe en la Fase 3, que es más ligera por las fiestas.
-- [ ] **Semana 2** (1–6 dic): Clase 2 POO · LeetCode diario · ejercicios 1–3 · Telemetría IoT v0.1
+- [x] **Semana 1** (16–30 nov): Clase 1 · JDK 25 + IntelliJ · Git/GitHub configurado · ejercicios 1–5 con code review. Tomó 2 semanas en vez de 1 (incluyó configurar el entorno y aprender commits atómicos).
+- [ ] **Semana 2** (1–12 dic): Clase 2 POO ✅ · LeetCode 344, 125, 121, 704, 26 ✅ (faltan 88, 283, 167, 977) · Ej. 1 ✅ · Ej. 2 y 3 · Telemetría IoT v0.1
