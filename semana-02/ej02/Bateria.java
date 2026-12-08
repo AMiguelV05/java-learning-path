@@ -14,13 +14,13 @@ public class Bateria {
     }
 
     public void consumir(int mah) {
-        if (mah <= 0) throw new IllegalArgumentException("La cantidad a consumir debe ser mayor a 0");
+        if (mah < 0) throw new IllegalArgumentException("La cantidad a consumir debe ser 0 o mayor a 0");
 
         cargaMah = Math.max((cargaMah - mah), 0);
     }
 
     public void cargar(int mah) {
-        if (mah < 0) throw new IllegalArgumentException("La cantidad a cargar debe ser positiva");
+        if (mah < 0) throw new IllegalArgumentException("La cantidad a cargar debe ser 0 o mayor a 0");
 
         if (capacidadMah - cargaMah >= mah) cargaMah += mah;
         else cargaMah = capacidadMah;

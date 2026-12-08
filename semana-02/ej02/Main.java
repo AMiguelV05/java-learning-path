@@ -1,24 +1,36 @@
 package ej02;
 
 public class Main {
+
+    public static void probarBateria(Bateria bateria, int consumo, int carga) {
+        System.out.println(bateria);
+
+        bateria.cargar(1000);
+        System.out.println(bateria);
+
+        bateria.consumir(consumo);
+        System.out.printf("%s ¿Está baja?: %b%n", bateria, bateria.estaBaja());
+
+        bateria.cargar(carga);
+        System.out.println(bateria);
+    }
+
     public static void main(String[] args) {
 
-        Bateria bateriaBuena = new Bateria(30000000, 30000000);
-        System.out.println(bateriaBuena);
-        bateriaBuena.cargar(1000);
-        System.out.println(bateriaBuena);
-        bateriaBuena.consumir(30000001);
-        System.out.printf("%s ¿Está baja?: %b%n", bateriaBuena, bateriaBuena.estaBaja());
-        bateriaBuena.cargar(Integer.MAX_VALUE);
-        System.out.println(bateriaBuena);
+        Bateria bateriaBuena1 = new Bateria(30000000, 30000000);
+        Bateria bateriaBuena2 = new Bateria(3500, 2500);
+
+        probarBateria(bateriaBuena1, 30000001, Integer.MAX_VALUE);
+        probarBateria(bateriaBuena2, 2500, 1250);
+
         try {
-            bateriaBuena.cargar(-5);
+            bateriaBuena1.cargar(-5);
             System.out.println("No se debe aceptar");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
         try {
-            bateriaBuena.consumir(-100);
+            bateriaBuena1.consumir(-100);
             System.out.println("No se debe aceptar");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
@@ -37,3 +49,10 @@ public class Main {
         }
     }
 }
+
+/*
+ * ¿Por qué el porcentaje no se guarda en un campo?
+ * Porque su valor depende directamente de los atributos cargaMah y capacidadMah.
+ * Cada vez que se ejecutara cargar() o consumir(), se tendría que actualizar el campo de porcentaje.
+ * Esto deriva a la duplicación de información y a la inconsistencia si es que se olvida de actualizar en algún método.
+ */
