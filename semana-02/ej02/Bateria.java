@@ -20,17 +20,18 @@ public class Bateria {
     }
 
     public void cargar(int mah) {
-        if (mah <= 0) throw new IllegalArgumentException("La cantidad a cargar debe ser mayor a 0");
+        if (mah < 0) throw new IllegalArgumentException("La cantidad a cargar debe ser positiva");
 
-        cargaMah = Math.min(cargaMah + mah, capacidadMah);
+        if (capacidadMah - cargaMah >= mah) cargaMah += mah;
+        else cargaMah = capacidadMah;
     }
 
     public double getPorcentaje() {
-        return (double) (cargaMah * 100) / capacidadMah;
+        return (cargaMah * 100.0) / capacidadMah;
     }
 
     public boolean estaBaja() {
-        return getPorcentaje() <= 15;
+        return getPorcentaje() < 15;
     }
 
     @Override
