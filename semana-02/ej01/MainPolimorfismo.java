@@ -1,6 +1,6 @@
 package ej01;
 
-import static java.lang.Float.NaN;
+import static java.lang.Double.NaN;
 
 public class MainPolimorfismo {
     public static void main(String[] args) {
