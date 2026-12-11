@@ -19,7 +19,7 @@ public class Coordenada {
             return false;
 
         Coordenada other = (Coordenada) obj;
-        return latitud == other.latitud && longitud == other.longitud;
+        return Double.compare(other.latitud, latitud) == 0 && Double.compare(other.longitud, longitud) == 0;
     }
 
     @Override
