@@ -9,19 +9,15 @@ public class P0977SquaresSortedArray {
             int squaredI = nums[i] * nums[i];
             int squaredJ = nums[j] * nums[j];
 
-            if (squaredI > squaredJ) {
+            if (squaredI > squaredJ || squaredI == squaredJ) {
                 sortedArray[k] = squaredI;
                 i++;
-            } else if (squaredI < squaredJ) {
+            } else {
                 sortedArray[k] = squaredJ;
                 j--;
-            } else {
-                sortedArray[k] = squaredI;
-                i++;
             }
             k--;
         }
-
         return sortedArray;
     }
 
