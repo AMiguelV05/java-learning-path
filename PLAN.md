@@ -110,4 +110,4 @@ Ya no ocupa una semana propia. Los patrones (two pointers, sliding window, hash 
 
 ## Progreso
 - [x] **Semana 1** (16–30 nov): Clase 1 · JDK 25 + IntelliJ · Git/GitHub configurado · ejercicios 1–5 con code review. Tomó 2 semanas en vez de 1 (incluyó configurar el entorno y aprender commits atómicos).
-- [ ] **Semana 2** (1–12 dic): Clase 2 POO ✅ · LeetCode 344, 125, 121, 704, 26 ✅ (faltan 88, 283, 167, 977) · Ej. 1 ✅ · Ej. 2 y 3 · Telemetría IoT v0.1
+- [x] **Semana 2** (1–12 dic): Clase 2 POO ✅ · LeetCode 344, 125, 121, 704, 26 ✅ (faltan 88, 283, 167, 977) · Ej. 1 ✅ · Ej. 2 y 3 · Telemetría IoT v0.1
