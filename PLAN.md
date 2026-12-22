@@ -46,9 +46,11 @@ Al final tienes en GitHub un proyecto que puedes explicar de punta a punta en un
 
 ---
 
-## Fases (calendario reajustado el 5 dic 2026)
+## Fases (calendario reajustado el 12 dic 2026)
 
-> **Qué cambió respecto al original:** la semana 1 tomó dos semanas (incluyó configurar el entorno), así que todo se recorrió. Las dos semanas de entrevistas de fiestas se juntaron en una sola, y árboles y grafos pasaron al carril diario de LeetCode. El plan termina el **13 de marzo**, una semana después de lo previsto.
+> **Qué cambió respecto al original:** la semana 1 tomó dos semanas (incluyó configurar el entorno), así que todo se recorrió. Las dos semanas de entrevistas de fiestas se juntaron en una sola, y árboles y grafos pasaron al carril diario de LeetCode. El plan terminaba el **13 de marzo**, una semana después de lo previsto.
+>
+> **Ajuste por viaje (12 dic):** del 14 de diciembre al 9 de enero el ritmo es ligero: **1 h al día, de lunes a viernes** (3 días de tema o proyecto y 2 de LeetCode), con el sábado libre o para ponerse al día. Las semanas 3 y 4 duran dos semanas cada una, y los patrones de la semana 5 pasan al carril de LeetCode. El plan termina el **20 de marzo**. Si el regreso es después del 9 de enero, se recorre.
 >
 > **Regla:** si te llaman a una entrevista en cualquier momento, **se pausa el plan** y se prepara esa entrevista específica (la empresa, el tipo de preguntas y un simulacro).
 
@@ -71,35 +73,33 @@ Al final tienes en GitHub un proyecto que puedes explicar de punta a punta en un
 ### Fase 2 · Java "de empresa" (semanas 3–4)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 3 | 14–19 dic | Excepciones, genéricos, colecciones (`List`, `Map`, `Set`, `Deque`) + **tu propio HashMap** | Two Sum en O(n) |
-| 4 | 21–26 dic 🎄 | Lambdas, Streams, `Optional`, archivos (NIO). Semana más ligera | Telemetría v0.2 |
+| 3 | 14–26 dic 🎄 | Excepciones, genéricos, colecciones (`List`, `Map`, `Set`, `Deque`) + **tu propio HashMap** | Two Sum en O(n) |
+| 4 | 28 dic–9 ene 🎆 | Lambdas, Streams, `Optional`, archivos (NIO) | Telemetría v0.2 |
 
-### Fase 3 · Entrevistas técnicas (semana 5, fiestas: ligera)
-| Semana | Fechas | Temas |
-|---|---|---|
-| 5 | 28 dic–2 ene 🎆 | Patrones de algoritmos: two pointers, sliding window, hash maps, pilas; simulacro de entrevista en inglés |
+### Fase 3 · Entrevistas técnicas (semana 5, repartida)
+Ya no ocupa una semana propia. Los patrones (two pointers, sliding window, hash maps, pilas) se ven en el carril diario de LeetCode, y el simulacro en inglés se junta con los de la semana 15.
 
 ### Fase 4 · Herramientas y backend con Spring Boot (semanas 6–10)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 6 | 4–9 ene | Maven, JUnit 5, Git en equipo (ramas, PR, rebase, conventional commits) | v0.2 con pruebas y ramas |
-| 7 | 11–16 ene | Servidor HTTP a mano → HTTP, REST, Spring Boot, inyección de dependencias | v0.3: primeros endpoints |
-| 8 | 18–23 ene | Validación, manejo de errores, capas (controller/service/repository) | v0.3 completa |
-| 9 | 25–30 ene | SQL, JDBC → JPA/Hibernate, PostgreSQL / Oracle DB Free | v0.4 |
-| 10 | 1–6 feb | Pruebas de integración, documentación con OpenAPI/Swagger | v0.4 con pruebas |
+| 6 | 11–16 ene | Maven, JUnit 5, Git en equipo (ramas, PR, rebase, conventional commits) | v0.2 con pruebas y ramas |
+| 7 | 18–23 ene | Servidor HTTP a mano → HTTP, REST, Spring Boot, inyección de dependencias | v0.3: primeros endpoints |
+| 8 | 25–30 ene | Validación, manejo de errores, capas (controller/service/repository) | v0.3 completa |
+| 9 | 1–6 feb | SQL, JDBC → JPA/Hibernate, PostgreSQL / Oracle DB Free | v0.4 |
+| 10 | 8–13 feb | Pruebas de integración, documentación con OpenAPI/Swagger | v0.4 con pruebas |
 
 ### Fase 5 · Nube e IoT (semanas 11–13)
 | Semana | Fechas | Temas | Entregable |
 |---|---|---|---|
-| 11 | 8–13 feb | Docker, docker-compose, GitHub Actions | v0.5 |
-| 12 | 15–20 feb | Oracle Cloud Free Tier: VM, redes, despliegue | v0.6 en línea |
-| 13 | 22–27 feb | ESP32 → HTTP/MQTT → tu API | v1.0 con hardware |
+| 11 | 15–20 feb | Docker, docker-compose, GitHub Actions | v0.5 |
+| 12 | 22–27 feb | Oracle Cloud Free Tier: VM, redes, despliegue | v0.6 en línea |
+| 13 | 1–6 mar | ESP32 → HTTP/MQTT → tu API | v1.0 con hardware |
 
 ### Fase 6 · Pulir y destacar (semanas 14–15)
 | Semana | Fechas | Temas |
 |---|---|---|
-| 14 | 1–6 mar | Concurrencia básica (hilos, `ExecutorService`), detección de anomalías, README profesional |
-| 15 | 8–13 mar | Revisión de CV y GitHub, simulacros de entrevista (técnica + conductual en inglés) |
+| 14 | 8–13 mar | Concurrencia básica (hilos, `ExecutorService`), detección de anomalías, README profesional |
+| 15 | 15–20 mar | Revisión de CV y GitHub, simulacros de entrevista (técnica + conductual en inglés) |
 
 ---
 
