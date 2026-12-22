@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 3 · Excepciones, genéricos y colecciones</title>
+<meta name="claude:search" content="Clase interactiva de Java en español sobre excepciones, genéricos y colecciones. Incluye un simulador del call stack cuando se lanza una excepción, otro del interior de un HashMap con cubetas, colisiones y crecimiento, un quiz de 8 preguntas y un resumen para apuntes. Una columna con tarjetas claras y código sobre fondo oscuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: cuaderno de laboratorio, misma serie que la Clase 1; una columna con simuladores de memoria a ancho completo */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #18212e;
+  --muted: #5a6677;
+  --line: #d8dee8;
+  --accent: #1d5fb0;
+  --accent-soft: #e3edf9;
+  --spark: #d9822b;
+  --spark-soft: #fbeedd;
+  --good: #1f7a4d;
+  --bad: #b3322f;
+  --code-bg: #121a26;
+  --code-ink: #dbe4f0;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #18202c; --ink: #e6ecf4; --muted: #9aa8bb; --line: #2b3646;
+    --accent: #6fa8f0; --accent-soft: #1b2d45; --spark: #f0a35a; --spark-soft: #3a2a18;
+    --good: #5cc48f; --bad: #f07a76; --code-bg: #0a0f16; --code-ink: #dbe4f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #18202c; --ink: #e6ecf4; --muted: #9aa8bb; --line: #2b3646;
+  --accent: #6fa8f0; --accent-soft: #1b2d45; --spark: #f0a35a; --spark-soft: #3a2a18;
+  --good: #5cc48f; --bad: #f07a76; --code-bg: #0a0f16; --code-ink: #dbe4f0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+section { display: grid; gap: 16px; }
+.kicker { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+.lead { font-size: 1.12rem; color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .92em; }
+p code, li code, td code, .caption code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.note { border-left: 4px solid var(--spark); background: var(--spark-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+header.hero { display: grid; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+
+.timeline { list-style: none; margin: 0 0 0 6px; padding: 0; border-left: 2px solid var(--line); display: grid; }
+.timeline li { position: relative; padding: 0 0 18px 22px; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.timeline .year { font-family: var(--font-mono); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* Pilares */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pillar { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--accent); }
+.pillar .q { font-size: .85rem; color: var(--muted); font-style: italic; }
+
+/* Simulador de memoria */
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--spark); outline-offset: 2px; }
+.sim { display: grid; gap: 14px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; border-radius: 8px; font-weight: 600; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sim-code { margin: 0; }
+.sim-code .ln { display: block; padding: 0 6px; border-radius: 4px; transition: background .3s; }
+.sim-code .ln.on { background: rgba(240,180,106,.25); }
+.mem { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: 10px; }
+.zone { border: 1px dashed var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 8px; align-content: start; min-height: 170px; }
+.zone h4 { margin: 0; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.box { border: 2px solid var(--line); border-radius: 8px; padding: 8px; background: var(--surface); font-family: var(--font-mono); font-size: .8rem; display: grid; gap: 2px; transition: border-color .3s, background .3s; }
+.box .t { font-weight: 600; font-family: var(--font-body); font-size: .85rem; }
+.box .row { display: flex; justify-content: space-between; gap: 8px; }
+.box .row span:last-child { color: var(--accent); }
+.box.new { border-color: var(--spark); background: var(--spark-soft); animation: pop .5s ease-out; }
+.box.hl { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+.box.dim { opacity: .45; }
+@keyframes pop { from { transform: scale(.9); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+.caption { min-height: 5.5em; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--accent); background: var(--surface); color: var(--accent); padding: 6px 14px; border-radius: 8px; font-weight: 600; }
+.btn.primary { background: var(--accent); color: #fff; }
+.stepcount { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .mem { grid-template-columns: 1fr; } .zone { min-height: 0; } }
+
+pre { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-family: var(--font-mono); font-size: .88rem; line-height: 1.65; }
+.kw { color: #7fb6ff; } .ty { color: #f0b46a; } .st { color: #9be39b; } .cm { color: #7d8a9c; font-style: italic; } .an { color: #e39be3; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 600px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; background: var(--accent-soft); }
+td:first-child { font-weight: 600; }
+
+.traps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.trap { display: grid; gap: 8px; align-content: start; }
+.trap pre { font-size: .8rem; padding: 12px; }
+
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .versus { grid-template-columns: 1fr; } }
+.versus .card { display: grid; gap: 8px; align-content: start; }
+.tag { font-family: var(--font-mono); font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; justify-self: start; }
+.tag.bad { background: color-mix(in srgb, var(--bad) 15%, var(--surface)); color: var(--bad); }
+.tag.good { background: color-mix(in srgb, var(--good) 15%, var(--surface)); color: var(--good); }
+
+.q { display: grid; gap: 10px; }
+.opts { display: grid; gap: 6px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 12px; border-radius: 8px; }
+.opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.opt.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+.fb { font-size: .9rem; color: var(--muted); }
+.score { font-family: var(--font-mono); font-weight: 600; }
+ol.apuntes { padding-left: 1.4em; display: grid; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .box, .sim-code .ln { transition: none; }
+  .box.new { animation: none; }
+}
+@media (max-width: 480px) { body { font-size: 16px; } .card { padding: 14px; } }
+
+/* Propio de la Clase 3 */
+.tab[aria-selected="true"], .btn.primary { color: var(--surface); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn, .tab { min-height: 42px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.two > *, .card > *, section > * { min-width: 0; }
+@media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.frames { display: flex; flex-direction: column-reverse; gap: 6px; min-height: 220px; justify-content: flex-start; }
+.frame { border: 2px solid var(--line); border-radius: 8px; padding: 8px 10px; font-family: var(--font-mono); font-size: .85rem; background: var(--surface); transition: border-color .3s, background .3s; }
+.frame.on { border-color: var(--accent); background: var(--accent-soft); }
+.frame.boom { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+.frame.ok { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.buckets { display: grid; gap: 4px; }
+.bucket { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 1px dashed var(--line); border-radius: 8px; padding: 4px 8px; min-height: 40px; font-family: var(--font-mono); font-size: .82rem; }
+.bucket .n { width: 2.2em; color: var(--muted); }
+.bucket.on { border: 1px solid var(--spark); background: var(--spark-soft); }
+.node { border: 2px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+.node.on { border-color: var(--spark); }
+.node.ok { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.keys .btn { font-family: var(--font-mono); font-size: .9rem; }
+.tree { font-family: var(--font-mono); font-size: .88rem; }
+@media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
+.side { display: grid; gap: 14px; }
+@media (max-width: 640px) { .side { order: -1; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <span class="kicker">Clase 3 de 16 · Fase 2 · Semana 3</span>
+  <h1>Excepciones, genéricos y colecciones</h1>
+  <p class="lead">En la v0.1 lanzaste excepciones, usaste un <code>HashSet</code> y devolviste arreglos porque aún no veíamos otra cosa. Hoy ves cómo funcionan por dentro, para que después construyas tu propio <code>HashMap</code>.</p>
+  <div class="meta"><span class="chip">⏱ 2 sesiones de ~40 min</span><span class="chip">🧪 2 simuladores</span><span class="chip">🎯 Quiz de 8 preguntas</span><span class="chip">📡 Ejemplos de tu iot-telemetry</span></div>
+  <p>Sesión 1: secciones 01 a 03. Sesión 2: de la 04 en adelante.</p>
+</header>
+
+<section aria-labelledby="h-obj">
+  <h2 id="h-obj">Al terminar esta clase podrás…</h2>
+  <ul>
+    <li>Seguir el camino de una excepción por el <em>call stack</em> y decidir <strong>dónde</strong> atraparla.</li>
+    <li>Distinguir excepciones <em>checked</em> y <em>unchecked</em>, y crear las tuyas.</li>
+    <li>Escribir una clase genérica y explicar qué es el <em>type erasure</em>.</li>
+    <li>Elegir entre <code>List</code>, <code>Set</code>, <code>Map</code> y <code>Deque</code> según lo que necesites hacer.</li>
+    <li>Explicar cómo encuentra un <code>HashMap</code> un dato casi sin buscar.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-hist">
+  <span class="kicker">01 · Historia</span>
+  <h2 id="h-hist">Tres ideas que llegaron por separado</h2>
+  <ol class="timeline">
+    <li><span class="year">1953</span> · <strong>Hashing.</strong> Hans Peter Luhn, de IBM, propone en un memo interno convertir una clave en un número para saber en qué cubeta buscarla.</li>
+    <li><span class="year">1975</span> · <strong>CLU.</strong> El lenguaje de Barbara Liskov (la "L" de SOLID), en el MIT, incluye manejo de excepciones y tipos parametrizados, dos de los temas de hoy.</li>
+    <li><span class="year">1996</span> · <strong>Java 1.0</strong> obliga a declarar o atrapar algunas excepciones. Sus colecciones son <code>Vector</code> y <code>Hashtable</code>, que guardan <code>Object</code>.</li>
+    <li><span class="year">1998</span> · <strong>Java 1.2</strong> trae el <em>Collections Framework</em>, diseñado por Joshua Bloch, autor de <em>Effective Java</em>.</li>
+    <li><span class="year">2004</span> · <strong>Java 5</strong> agrega los genéricos sin romper el código existente. Esa compatibilidad explica casi todas sus rarezas.</li>
+    <li><span class="year">2014</span> · <strong>Java 8</strong> mejora <code>HashMap</code>: una cubeta con demasiadas colisiones se convierte en árbol.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-exc">
+  <span class="kicker">02 · Excepciones</span>
+  <h2 id="h-exc">Un error que no se puede ignorar</h2>
+  <p>En C, una función avisa que falló devolviendo <code>-1</code>, y es fácil olvidar revisarlo. Una excepción hace lo contrario: si nadie la atiende, el programa se detiene.</p>
+  <pre class="tree" aria-label="Jerarquía de excepciones">Throwable
+├── Error                       fallas de la JVM: no las atrapes
+│   └── OutOfMemoryError
+└── Exception                   CHECKED: el compilador te obliga a atenderlas
+    ├── IOException             leer un archivo, la red
+    └── RuntimeException        UNCHECKED: el compilador no dice nada
+        ├── NullPointerException
+        ├── IllegalArgumentException
+        └── IllegalStateException</pre>
+  <div class="versus">
+    <div class="card"><h3>Checked</h3><p>Algo <strong>externo</strong> puede fallar aunque tu código sea correcto: el archivo no existe, se cayó la red. O la atrapas, o la declaras con <code>throws</code>.</p></div>
+    <div class="card"><h3>Unchecked</h3><p>Suele indicar un <strong>error de programación</strong>: un argumento inválido, un <code>null</code>. Son todas las que has lanzado hasta ahora.</p></div>
+  </div>
+  <h3>Las piezas</h3>
+<pre class="java">try {
+    Reading r = sensor.read();
+    System.out.println(r);
+} catch (IllegalStateException e) {        // de la más específica a la más general
+    System.err.println("Sensor failed: " + e.getMessage());
+} finally {
+    System.out.println("done");            // corre haya o no excepción
+}</pre>
+  <p><strong>try-with-resources</strong> cierra solo lo que abriste, incluso si algo falla. Es el equivalente al <code>with</code> de Python, y lo usarás con archivos en la semana 4:</p>
+<pre class="java">try (BufferedReader in = Files.newBufferedReader(path)) {
+    System.out.println(in.readLine());
+}   // aquí se llama in.close() automáticamente</pre>
+  <h3>Tu propia excepción</h3>
+<pre class="java">public class ConfigException extends RuntimeException {
+    public ConfigException(String message, Throwable cause) {
+        super(message, cause);             // conserva el error original
+    }
+}</pre>
+  <p>Pasar la <strong>causa</strong> es importante. Sin ella, el log dice que algo falló pero pierdes el error que lo provocó. Con ella verás la línea <code>Caused by: ...</code>.</p>
+  <p class="note"><strong>¿Cuándo crear una?</strong> Cuando quien llama necesita reaccionar <strong>distinto</strong> a ese error. Si solo quieres otro mensaje, basta con <code>IllegalStateException</code>.</p>
+</section>
+
+<section aria-labelledby="h-sim1">
+  <span class="kicker">03 · Bajo el capó</span>
+  <h2 id="h-sim1">Simulador: el viaje de una excepción</h2>
+  <p>Cada llamada a un método agrega un marco al <em>call stack</em>. Al lanzar una excepción, la JVM va quitando marcos hasta encontrar un <code>catch</code> compatible. Aquí falla el segundo de los tres sensores de tu <code>Esp32</code>.</p>
+  <div class="card sim">
+    <div class="tabs" role="group" aria-label="Escenario">
+      <button class="tab" id="ex-none" data-ex="none">Nadie la atrapa</button>
+      <button class="tab" id="ex-main" data-ex="main">La atrapa main</button>
+      <button class="tab" id="ex-all" data-ex="all">La atrapa readAll</button>
+    </div>
+    <div class="two">
+      <div class="zone"><h4>Call stack</h4><div class="frames" id="ex-stack"></div></div>
+      <div class="zone"><h4>Lecturas guardadas</h4><div id="ex-out" style="display:grid;gap:6px"></div></div>
+    </div>
+    <p class="caption" id="ex-cap" aria-live="polite"></p>
+    <div class="controls">
+      <button class="btn" id="ex-prev">← Anterior</button>
+      <button class="btn primary" id="ex-next">Siguiente →</button>
+      <button class="btn" id="ex-reset">↺ Reiniciar</button>
+      <span class="stepcount" id="ex-count"></span>
+    </div>
+  </div>
+  <p class="note"><strong>Tu decisión pendiente:</strong> hoy tu <code>readAll()</code> funciona como "la atrapa main": un sensor roto te cuesta las lecturas de los demás. ¿Es lo que quieres con 20 sensores? ¿Y si saltas el fallido, cómo se entera quien llamó? Lo decides en el ejercicio 1.</p>
+</section>
+
+<section aria-labelledby="h-gen">
+  <span class="kicker">04 · Genéricos</span>
+  <h2 id="h-gen">El tipo como parámetro</h2>
+  <div class="versus">
+    <div class="card"><span class="tag bad">Antes de Java 5</span>
+<pre class="java">List l = new ArrayList();
+l.add("T-01");
+l.add(42);              // compila
+String s = (String) l.get(1);
+// ClassCastException al ejecutar</pre>
+      <p>El error aparece tarde, quizá con el usuario enfrente.</p></div>
+    <div class="card"><span class="tag good">Con genéricos</span>
+<pre class="java">List&lt;String&gt; l = new ArrayList&lt;&gt;();
+l.add("T-01");
+l.add(42);              // no compila
+String s = l.get(0);    // sin cast</pre>
+      <p>El compilador encuentra el error antes de ejecutar.</p></div>
+  </div>
+  <p>Tu propia clase genérica se escribe con un parámetro de tipo. Por convención, <code>T</code> es un tipo cualquiera, <code>E</code> un elemento, y <code>K</code> y <code>V</code> clave y valor:</p>
+<pre class="java">public class Box&lt;T&gt; {
+    private final T content;
+    public Box(T content) { this.content = content; }
+    public T get() { return content; }
+}
+
+Box&lt;Reading&gt; box = new Box&lt;&gt;(reading);
+Reading r = box.get();
+
+// Límite: T debe saber compararse
+static &lt;T extends Comparable&lt;T&gt;&gt; T max(T a, T b) {
+    return a.compareTo(b) &gt;= 0 ? a : b;
+}</pre>
+  <h3>Type erasure: el tipo se borra</h3>
+  <p>Un template de C++ genera código nuevo por cada tipo. Java compila la clase <strong>una sola vez</strong>: revisa los tipos, los reemplaza por <code>Object</code> (o por su límite) e inserta los casts. Así el código anterior a 2004 siguió funcionando. Las consecuencias:</p>
+  <ul>
+    <li><code>List&lt;String&gt;</code> y <code>List&lt;Integer&gt;</code> son la misma clase al ejecutar.</li>
+    <li><code>new T[10]</code> no compila, porque al ejecutar nadie sabe qué es <code>T</code>. Te toparás con esto en el ejercicio 2.</li>
+    <li>No existe <code>List&lt;int&gt;</code>: se usa <code>List&lt;Integer&gt;</code>, y Java convierte entre los dos (<em>autoboxing</em>).</li>
+    <li><code>List&lt;TemperatureSensor&gt;</code> <strong>no es</strong> un <code>List&lt;Sensor&gt;</code>. Si lo fuera, podrías meterle un sensor de humedad. Para solo leer, se usa <code>List&lt;? extends Sensor&gt;</code>.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-col">
+  <span class="kicker">05 · Colecciones</span>
+  <h2 id="h-col">Elige por lo que necesitas hacer</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Necesito…</th><th>Interfaz</th><th>Implementación usual</th><th>Costo típico</th></tr></thead>
+    <tbody>
+      <tr><td>Un orden y acceso por posición</td><td><code>List</code></td><td><code>ArrayList</code></td><td><code>get</code> O(1), agregar al final O(1) amortizado, <code>contains</code> O(n)</td></tr>
+      <tr><td>Que no haya repetidos</td><td><code>Set</code></td><td><code>HashSet</code></td><td><code>add</code> y <code>contains</code> O(1) promedio</td></tr>
+      <tr><td>Buscar algo por su clave</td><td><code>Map</code></td><td><code>HashMap</code></td><td><code>get</code> y <code>put</code> O(1) promedio</td></tr>
+      <tr><td>Claves siempre ordenadas</td><td><code>Map</code></td><td><code>TreeMap</code></td><td>O(log n)</td></tr>
+      <tr><td>Una pila o una cola</td><td><code>Deque</code></td><td><code>ArrayDeque</code></td><td>Los dos extremos O(1) amortizado</td></tr>
+    </tbody>
+  </table></div>
+<pre class="java">List&lt;Reading&gt; readings = new ArrayList&lt;&gt;();     // declara la interfaz, crea la clase
+readings.add(reading);
+
+Map&lt;String, Sensor&gt; byId = new HashMap&lt;&gt;();
+byId.put("tmp-01", sensor);
+Sensor s = byId.get("tmp-01");                  // null si no existe
+int n = counts.getOrDefault("tmp-01", 0);       // sin null
+
+for (Map.Entry&lt;String, Sensor&gt; e : byId.entrySet()) {
+    System.out.println(e.getKey() + " " + e.getValue().getLocation());
+}
+
+Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push("a");
+stack.pop();</pre>
+  <p class="note"><strong>Dos detalles de entrevista.</strong> <code>Map</code> no extiende <code>Collection</code>. Y aunque existe la clase <code>Stack</code>, la propia documentación de Java recomienda usar <code>Deque</code>.</p>
+</section>
+
+<section aria-labelledby="h-sim2">
+  <span class="kicker">06 · Bajo el capó</span>
+  <h2 id="h-sim2">Simulador: dentro de un HashMap</h2>
+  <p>Un <code>HashMap</code> es un <strong>arreglo de cubetas</strong>. En vez de recorrerlo, <strong>calcula</strong> en qué cubeta está la clave. Los hash son los que da Java de verdad. Este empieza con 8 cubetas para que alcances a ver el crecimiento; el de Java usa 16.</p>
+  <div class="card sim">
+    <div class="tabs" role="group" aria-label="Operación">
+      <button class="tab" id="hm-put" data-op="put">put(clave, valor)</button>
+      <button class="tab" id="hm-get" data-op="get">get(clave)</button>
+    </div>
+    <div class="keys" id="hm-keys" role="group" aria-label="Clave"></div>
+    <div class="two">
+      <div class="zone"><h4 id="hm-title"></h4><div class="buckets" id="hm-buckets"></div></div>
+      <div class="side">
+        <p class="caption" id="hm-cap" aria-live="polite"></p>
+        <div class="controls">
+          <button class="btn" id="hm-prev">← Anterior</button>
+          <button class="btn primary" id="hm-next">Siguiente →</button>
+          <button class="btn" id="hm-reset">↺ Vaciar</button>
+          <span class="stepcount" id="hm-count"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p><strong>Pruébalo así:</strong> guarda <code>Aa</code> y luego <code>BB</code>: tienen el mismo <code>hashCode</code> y caen juntas. Después usa <code>get</code> con <code>BB</code> y cuenta las comparaciones. Al final guarda claves hasta que el mapa crezca y fíjate en cuáles cambian de cubeta.</p>
+  <h3>Lo que hace el de Java</h3>
+  <ul>
+    <li><strong>Mezcla los bits:</strong> <code>h ^ (h &gt;&gt;&gt; 16)</code>, para que los bits altos también influyan en el índice.</li>
+    <li><strong>Usa <code>&amp; (n - 1)</code> en vez de <code>% n</code>.</strong> Da el resto porque el tamaño siempre es potencia de 2, y a diferencia de <code>%</code> nunca sale negativo.</li>
+    <li><strong>Crece al superar el 75 %</strong> (<em>load factor</em>): duplica el arreglo y redistribuye las entradas.</li>
+    <li><strong>Convierte cubetas largas en árboles:</strong> con 8 o más nodos y al menos 64 cubetas, el peor caso baja de O(n) a O(log n).</li>
+  </ul>
+  <p class="note"><strong>Aquí se cierra tu experimento de <code>Coordenada</code>:</strong> <code>hashCode</code> elige la cubeta y <code>equals</code> decide dentro de ella. Si dos objetos iguales tienen hash distinto, casi siempre buscas en la cubeta equivocada y <code>equals</code> ni se ejecuta.</p>
+</section>
+
+<section aria-labelledby="h-comp">
+  <span class="kicker">07 · Comparación</span>
+  <h2 id="h-comp">Python, C++ y Java</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Concepto</th><th>Python</th><th>C++</th><th>Java</th></tr></thead>
+    <tbody>
+      <tr><td>Lista dinámica</td><td><code>list</code></td><td><code>std::vector</code></td><td><code>ArrayList</code></td></tr>
+      <tr><td>Tabla hash</td><td><code>dict</code></td><td><code>std::unordered_map</code></td><td><code>HashMap</code></td></tr>
+      <tr><td>Mapa ordenado por clave</td><td>No incluido</td><td><code>std::map</code></td><td><code>TreeMap</code></td></tr>
+      <tr><td>Clave inexistente</td><td><code>d[k]</code> lanza <code>KeyError</code></td><td><code>m[k]</code> la crea</td><td><code>get(k)</code> devuelve <code>null</code></td></tr>
+      <tr><td>Orden al recorrer la tabla hash</td><td>El de inserción</td><td>Sin garantía</td><td>Sin garantía; <code>LinkedHashMap</code> usa el de inserción</td></tr>
+      <tr><td>Lanzar y atrapar</td><td><code>raise</code> / <code>except</code></td><td><code>throw</code> / <code>catch</code></td><td><code>throw</code> / <code>catch</code></td></tr>
+      <tr><td>Excepciones checked</td><td>No</td><td>No</td><td>Sí</td></tr>
+      <tr><td>Cerrar recursos</td><td><code>with</code></td><td>Destructor (RAII)</td><td>try-with-resources</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section aria-labelledby="h-traps">
+  <span class="kicker">08 · Cuidado</span>
+  <h2 id="h-traps">6 trampas comunes</h2>
+  <div class="traps">
+    <div class="card trap"><h3>1 · El catch vacío</h3>
+<pre class="java">try { esp32.readAll(); }
+catch (Exception e) { }  // silencio</pre>
+      <p>El error existe, pero nadie se entera. Atrapa solo lo que sabes manejar; lo demás, déjalo subir.</p></div>
+    <div class="card trap"><h3>2 · Borrar mientras recorres</h3>
+<pre class="java">for (Reading r : list)
+    if (r.value() &gt; 35) list.remove(r);
+// ConcurrentModificationException</pre>
+      <p>Usa <code>list.removeIf(...)</code> o un <code>Iterator</code>. Lo peor: a veces no falla y solo se salta elementos.</p></div>
+    <div class="card trap"><h3>3 · Listas inmutables</h3>
+<pre class="java">List&lt;String&gt; ids = List.of("a", "b");
+ids.add("c");
+// UnsupportedOperationException</pre>
+      <p>Compila, pero falla al ejecutar. Para una lista modificable: <code>new ArrayList&lt;&gt;(List.of("a", "b"))</code>.</p></div>
+    <div class="card trap"><h3>4 · Claves que cambian</h3>
+<pre class="java">map.put(key, "x");   // key es una lista
+key.add(1);          // cambió su hash
+map.get(key);        // null</pre>
+      <p>La entrada quedó en la cubeta del hash viejo. Usa claves inmutables: <code>String</code>, <code>Integer</code>, un <code>enum</code> o un <code>record</code> con campos inmutables.</p></div>
+    <div class="card trap"><h3>5 · remove tiene dos versiones</h3>
+<pre class="java">List&lt;Integer&gt; l =
+    new ArrayList&lt;&gt;(List.of(5, 6, 7));
+l.remove(1);                   // quita el 6
+l.remove(Integer.valueOf(5));  // quita el 5</pre>
+      <p>Con un <code>int</code> borra por <strong>posición</strong>; con un <code>Integer</code>, por <strong>valor</strong>.</p></div>
+    <div class="card trap"><h3>6 · Comparar Integer con ==</h3>
+<pre class="java">Integer a = 127, b = 127;  // a == b: true
+Integer c = 128, d = 128;  // c == d: false</pre>
+      <p>Java reutiliza los objetos de -128 a 127. Fuera de ese rango, normalmente son objetos distintos. Usa <code>equals</code>.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-quiz">
+  <span class="kicker">09 · Comprueba</span>
+  <h2 id="h-quiz">Quiz</h2>
+  <p>Contesta sin ver arriba. <span class="score" id="score">0 / 8</span></p>
+  <div id="quiz" style="display:grid;gap:14px"></div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <span class="kicker">10 · Para tus apuntes</span>
+  <h2 id="h-notes">Resumen en 10 líneas</h2>
+  <div class="card"><ol class="apuntes">
+    <li>Checked = falla externa, el compilador te obliga a atenderla. Unchecked = casi siempre un error de programación.</li>
+    <li>Una excepción quita marcos del <em>call stack</em> hasta hallar un <code>catch</code> compatible.</li>
+    <li>Atrapa donde <strong>puedas hacer algo útil</strong>, no donde primero se pueda.</li>
+    <li>Al envolver una excepción, conserva la causa.</li>
+    <li>Los genéricos mueven errores de tipo de la ejecución a la compilación.</li>
+    <li><em>Type erasure</em>: el tipo se borra al compilar; por eso no hay <code>new T[]</code> ni <code>List&lt;int&gt;</code>.</li>
+    <li>Declara la interfaz (<code>List</code>) y crea la implementación (<code>ArrayList</code>).</li>
+    <li><code>HashMap</code>: <code>hashCode</code> elige la cubeta, <code>equals</code> confirma la clave.</li>
+    <li>Es O(1) <strong>promedio</strong>: depende de un buen hash y de crecer a tiempo.</li>
+    <li>Las claves de un mapa deben ser inmutables.</li>
+  </ol></div>
+  <p class="note"><strong>Siguiente paso:</strong> abre <code>semana-03/README.md</code>. El ejercicio principal es construir tu propio <code>HashMap</code>, y con lo aprendido resuelves Two Sum en O(n).</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  // ---------- Colores del código ----------
+  const token = /(\/\/.*)|("(?:\\.|[^"\\])*")|(@\w+)|\b(public|private|protected|static|final|class|extends|implements|new|return|if|else|for|try|catch|finally|throw|throws|super|this|int|double|boolean|void|null|true|false)\b|\b([A-Z]\w*)\b/g;
+  document.querySelectorAll("pre.java").forEach((pre) => {
+    const src = pre.textContent;
+    let out = "", last = 0;
+    for (const m of src.matchAll(token)) {
+      const cls = m[1] ? "cm" : m[2] ? "st" : m[3] ? "an" : m[4] ? "kw" : "ty";
+      out += esc(src.slice(last, m.index)) + '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    pre.innerHTML = out + esc(src.slice(last));
+  });
+
+  // ---------- Reproductor de pasos, compartido por los dos simuladores ----------
+  function player(prefix, draw) {
+    let steps = [], at = 0;
+    const show = () => {
+      draw(steps[at]);
+      $(prefix + "-count").textContent = "Paso " + (at + 1) + " / " + steps.length;
+      $(prefix + "-prev").disabled = at === 0;
+      $(prefix + "-next").disabled = at === steps.length - 1;
+    };
+    $(prefix + "-prev").addEventListener("click", () => { if (at > 0) { at--; show(); } });
+    $(prefix + "-next").addEventListener("click", () => { if (at < steps.length - 1) { at++; show(); } });
+    return { load(next) { steps = next; at = 0; show(); } };
+  }
+
+  // ---------- Simulador 1: excepciones ----------
+  const M = "main()", A = "esp32.readAll()", R = "sensor.read()";
+  const start = [
+    { s: [[M, "on"]], out: [], cap: "El programa empieza: solo <code>main</code> está en el stack." },
+    { s: [[M, ""], [A, "on"]], out: [], cap: "<code>main</code> llama a <code>readAll()</code>, que recorre los tres sensores." },
+    { s: [[M, ""], [A, ""], [R + "  // tmp-01", "on"]], out: [], cap: "Primer sensor: <code>read()</code> mide 24.3 °C, dentro del rango." },
+    { s: [[M, ""], [A, "on"]], out: ["tmp-01 · 24.3 °C"], cap: "<code>read()</code> termina, su marco sale del stack y la lectura se guarda en el arreglo." },
+    { s: [[M, ""], [A, ""], [R + "  // hdt-01", "boom"]], out: ["tmp-01 · 24.3 °C"], cap: "Segundo sensor: mide 140 %, fuera de rango. <code>read()</code> lanza <code>IllegalStateException</code>. No tiene <code>catch</code>, así que su marco se descarta." }
+  ];
+  const lost = { s: [[M, ""], [A, "boom"]], out: ["tmp-01 · 24.3 °C"], cap: "La excepción llega a <code>readAll()</code>, que tampoco tiene <code>catch</code>. El ciclo se interrumpe: el tercer sensor nunca se lee." };
+  const exc = {
+    none: start.concat([
+      lost,
+      { s: [[M, "boom"]], out: [], cap: "El marco de <code>readAll()</code> desaparece, y con él el arreglo que tenía la lectura buena. <code>main</code> tampoco la atrapa." },
+      { s: [], out: [], cap: "El stack queda vacío: el hilo termina y Java imprime el <em>stack trace</em>. Es esta misma lista de marcos, con el más reciente arriba." }
+    ]),
+    main: start.concat([
+      lost,
+      { s: [[M, "ok"]], out: [], cap: "<code>main</code> tiene un <code>catch (IllegalStateException e)</code> y la atrapa. El programa <strong>sigue vivo</strong>, pero <code>readAll()</code> nunca devolvió nada: la lectura buena se perdió." }
+    ]),
+    all: start.concat([
+      { s: [[M, ""], [A, "ok"]], out: ["tmp-01 · 24.3 °C"], cap: "Aquí el <code>catch</code> está <strong>dentro del ciclo</strong> de <code>readAll()</code>. Atrapa el error y pasa al siguiente sensor." },
+      { s: [[M, ""], [A, ""], [R + "  // lgt-01", "on"]], out: ["tmp-01 · 24.3 °C"], cap: "Tercer sensor: mide 310 lx sin problema." },
+      { s: [[M, "ok"]], out: ["tmp-01 · 24.3 °C", "lgt-01 · 310.0 lx"], cap: "<code>main</code> recibe 2 lecturas de 3. No se perdió lo bueno, pero surge otro problema: ¿cómo sabe <code>main</code> que falta una, y cuál?" }
+    ])
+  };
+  const exPlay = player("ex", (f) => {
+    $("ex-stack").innerHTML = f.s.length
+      ? f.s.map((x) => '<div class="frame ' + x[1] + '">' + esc(x[0]) + "</div>").join("")
+      : '<div class="frame boom">(vacío: el programa terminó)</div>';
+    $("ex-out").innerHTML = f.out.length
+      ? f.out.map((x) => '<div class="frame ok">' + esc(x) + "</div>").join("")
+      : '<span style="color:var(--muted)">(ninguna)</span>';
+    $("ex-cap").innerHTML = f.cap;
+  });
+  let exCur = "none";
+  function exLoad(name) {
+    exCur = name;
+    document.querySelectorAll("[data-ex]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.ex === name)));
+    exPlay.load(exc[name]);
+  }
+  document.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => exLoad(b.dataset.ex)));
+  $("ex-reset").addEventListener("click", () => exLoad(exCur));
+  exLoad("none");
+
+  // ---------- Simulador 2: HashMap ----------
+  const KEYS = ["tmp-01", "hdt-01", "lgt-01", "Aa", "BB", "tmp-02", "hdt-02", "gas-01"];
+  const hashCode = (s) => { let h = 0; for (const c of s) h = (Math.imul(31, h) + c.charCodeAt(0)) | 0; return h; };
+  const spread = (h) => h ^ (h >>> 16);
+  const indexOf = (k, n) => spread(hashCode(k)) & (n - 1);
+  const c = (s) => "<code>" + esc(s) + "</code>";
+  let table, size, op = "put", writes;
+  const copy = (t) => t.map((b) => b.map((e) => ({ k: e.k, v: e.v })));
+
+  const hmPlay = player("hm", (f) => {
+    const count = f.t.reduce((n, b) => n + b.length, 0);
+    $("hm-title").textContent = f.t.length + " cubetas · " + count + " entradas · crece al pasar de " + f.t.length * 0.75;
+    $("hm-buckets").innerHTML = f.t.map((b, i) => '<div class="bucket' + (i === f.b ? " on" : "") + '"><span class="n">[' + i + "]</span>" +
+      b.map((e) => '<span class="node' + (e.k === f.k ? " " + (f.ok ? "ok" : "on") : "") + '">' + esc(e.k) + " = " + e.v + "</span>").join("<span>→</span>") + "</div>").join("");
+    $("hm-cap").innerHTML = f.cap;
+  });
+
+  function run(key) {
+    const n = table.length, h = hashCode(key), i = indexOf(key, n), before = copy(table), bucket = table[i];
+    const steps = [
+      { t: before, cap: "<strong>1 · hashCode.</strong> " + c('"' + key + '".hashCode()') + " da " + c(h) + "." },
+      { t: before, b: i, cap: "<strong>2 · Índice.</strong> Se mezclan los bits y se aplica " + c("& " + (n - 1)) + ": cubeta " + c("[" + i + "]") + ". Las demás ni se miran." }
+    ];
+    let found = null;
+    for (const e of bucket) {
+      const same = e.k === key;
+      steps.push({ t: before, b: i, k: e.k, ok: same, cap: "<strong>3 · equals.</strong> ¿" + c(e.k) + " es igual a " + c(key) + "? <strong>" + (same ? "Sí" : "No") + "</strong>." +
+        (same ? "" : hashCode(e.k) === h ? " Tienen el mismo hash, pero son claves distintas: es una <strong>colisión</strong>." : " Comparten cubeta con hashes distintos: también es una <strong>colisión</strong>.") });
+      if (same) { found = e; break; }
+    }
+    if (op === "get") {
+      steps.push(found
+        ? { t: before, b: i, k: key, ok: true, cap: "<strong>Resultado:</strong> " + c(found.v) + "." }
+        : { t: before, b: i, cap: "<strong>Resultado:</strong> " + c("null") + ". No quedan nodos en la cubeta, así que la clave no está." });
+    } else {
+      const value = ++writes;
+      if (found) {
+        const old = found.v; found.v = value;
+        steps.push({ t: copy(table), b: i, k: key, ok: true, cap: "La clave ya existía: se <strong>reemplaza</strong> " + c(old) + " por " + c(value) + ". No se agrega otra entrada." });
+      } else {
+        bucket.push({ k: key, v: value }); size++;
+        steps.push({ t: copy(table), b: i, k: key, ok: true, cap: (bucket.length > 1 ? "Se agrega <strong>al final de la cadena</strong> de la cubeta." : "La cubeta estaba vacía: se guarda ahí.") });
+        if (size > n * 0.75) {
+          const next = Array.from({ length: n * 2 }, () => []), moved = [];
+          table.forEach((b, from) => b.forEach((e) => { const to = indexOf(e.k, n * 2); next[to].push(e); if (to !== from) moved.push(e.k); }));
+          table = next;
+          steps.push({ t: copy(table), cap: "<strong>Crece.</strong> Con " + size + " entradas se supera el 75 % de " + n + ". El arreglo pasa a " + n * 2 + " cubetas y se redistribuye todo. " +
+            (moved.length ? "Cambiaron de cubeta: " + moved.map(c).join(", ") + "." : "Esta vez ninguna clave cambió de cubeta.") });
+        }
+      }
+    }
+    hmPlay.load(steps);
+  }
+  function setOp(name) {
+    op = name;
+    document.querySelectorAll("[data-op]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.op === name)));
+  }
+  function empty() {
+    table = Array.from({ length: 8 }, () => []); size = 0; writes = 0; setOp("put");
+    hmPlay.load([{ t: copy(table), cap: "El mapa está vacío. Elige una clave para guardarla y avanza con <strong>Siguiente</strong>." }]);
+  }
+  KEYS.forEach((k, i) => {
+    const b = document.createElement("button");
+    b.className = "btn"; b.id = "hm-key" + i; b.textContent = k;
+    b.addEventListener("click", () => run(k));
+    $("hm-keys").appendChild(b);
+  });
+  document.querySelectorAll("[data-op]").forEach((b) => b.addEventListener("click", () => setOp(b.dataset.op)));
+  $("hm-reset").addEventListener("click", empty);
+  empty();
+
+  // ---------- Quiz ----------
+  const qs = [
+    { q: "readAll() no tiene catch y el segundo sensor lanza una excepción. ¿Qué recibe main?", o: ["Un arreglo con la primera lectura", "La excepción, y ninguna lectura", "Un arreglo con un null"], a: 1, e: "readAll() nunca llega a su return, así que el arreglo se pierde." },
+    { q: "Un método puede lanzar IOException. ¿Qué te exige el compilador?", o: ["Atraparla o declararla con throws", "Nada, es unchecked", "Atraparla siempre con catch"], a: 0, e: "IOException es checked: la atiendes ahí o avisas que la dejas pasar." },
+    { q: "¿Qué ventaja tiene pasar la causa al crear tu excepción?", o: ["Es más rápido", "La convierte en checked", "El log conserva el error original"], a: 2, e: "Aparece como \"Caused by\" en el stack trace." },
+    { q: "¿Por qué no compila new T[10]?", o: ["Porque T se borra al compilar y no se sabe qué arreglo crear", "Porque los arreglos no guardan objetos", "Porque falta importar T"], a: 0, e: "Es consecuencia del type erasure." },
+    { q: "Necesitas saber rápido si un sensorId ya apareció. ¿Qué usas?", o: ["ArrayList y contains", "HashSet", "ArrayDeque"], a: 1, e: "contains es O(1) promedio en HashSet y O(n) en ArrayList. Ya lo usaste en Esp32." },
+    { q: "Dos claves distintas tienen el mismo hashCode. ¿Qué hace HashMap?", o: ["La segunda reemplaza a la primera", "Lanza una excepción", "Guarda las dos en la misma cubeta"], a: 2, e: "equals distingue una de otra. Solo se reemplaza si equals da true." },
+    { q: "¿Por qué crece un HashMap antes de llenarse?", o: ["Para mantener cortas las cadenas", "Para ordenar las claves", "Para liberar memoria"], a: 0, e: "Con cadenas largas, buscar dejaría de ser O(1) promedio." },
+    { q: "map.get(\"x\") devuelve null. ¿Qué puedes concluir?", o: ["Que \"x\" no está", "Que el mapa está vacío", "Que no está, o que su valor es null"], a: 2, e: "HashMap acepta valores null. Para distinguirlos usa containsKey." }
+  ];
+  let score = 0;
+  qs.forEach((item, qi) => {
+    const box = document.createElement("div"); box.className = "card q";
+    const h = document.createElement("h3"); h.textContent = (qi + 1) + ". " + item.q; box.appendChild(h);
+    const opts = document.createElement("div"); opts.className = "opts";
+    const fb = document.createElement("p"); fb.className = "fb"; fb.textContent = "Elige una opción."; fb.setAttribute("aria-live", "polite");
+    let done = false;
+    item.o.forEach((txt, oi) => {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = txt; b.id = "q" + qi + "o" + oi;
+      b.addEventListener("click", () => {
+        if (done) return; done = true;
+        if (oi === item.a) { b.classList.add("right"); score++; fb.textContent = "✅ Correcto. " + item.e; }
+        else { b.classList.add("wrong"); opts.children[item.a].classList.add("right"); fb.textContent = "❌ Casi. " + item.e; }
+        $("score").textContent = score + " / " + qs.length;
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(fb); $("quiz").appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
