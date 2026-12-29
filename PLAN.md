@@ -68,7 +68,7 @@ Al final tienes en GitHub un proyecto que puedes explicar de punta a punta en un
 | **Mié 9** | 283 · Move Zeroes | Ej. 2: `Bateria` encapsulada |
 | **Jue 10** | 167 · Two Sum II | Ej. 3: experimento `equals`/`hashCode`/`record` |
 | **Vie 11** | 977 · Squares of a Sorted Array | **Telemetría:** repo, `Unidad`, `Lectura`, `Sensor` y sus 3 hijos |
-| **Sáb 12** | Reescribir de memoria uno que te costó | **Telemetría:** `Esp32`, `Alertable`, `MainHashMap`, README con diagrama |
+| **Sáb 12** | Reescribir de memoria uno que te costó | **Telemetría:** `Esp32`, `Alertable`, `Main`, README con diagrama |
 
 ### Fase 2 · Java "de empresa" (semanas 3–4)
 | Semana | Fechas | Temas | Entregable |
