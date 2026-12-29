@@ -102,7 +102,7 @@ public final Lectura leer() {               // final: los hijos NO pueden cambia
 ```
 **Bajo el capó:** explica en tu README por qué `leer()` es `final` y `medir()` es `protected abstract`. ¿Qué podría salir mal si un hijo pudiera sobrescribir `leer()`? Investiga el patrón **Template Method**.
 
-### `Main`
+### `MainHashMap`
 1. Crea un `Esp32` con un sensor de cada tipo.
 2. Haz 5 rondas de `leerTodos()` e imprime cada lectura con su unidad.
 3. Para cada lectura, si el sensor **es** `Alertable` y hay alerta, imprime `⚠️ ALERTA`. Pista: `if (sensor instanceof Alertable a)` es *pattern matching*, de Java 16+.
