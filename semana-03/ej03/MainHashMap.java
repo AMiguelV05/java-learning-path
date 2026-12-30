@@ -1,9 +1,10 @@
 package ej03;
 
 public class MainHashMap {
+    private record Coordenada(double latitud, double longitud) { }
+
     public static void main(String[] args) {
         MiHashMap<String, Integer> hashMap = new MiHashMap<>();
-
         hashMap.put("Aa", 1);
         hashMap.put("BB", 2);
         System.out.println(hashMap.get("Aa"));
@@ -81,5 +82,21 @@ public class MainHashMap {
         System.out.println("size (1000): " + big.size());
         System.out.println("remove k999 (999): " + big.remove("k999"));
         System.out.println("size (999): " + big.size());
+
+        // record como clave: se busca con otro objeto que tiene los mismos datos
+        System.out.println("\nrecord como clave");
+        MiHashMap<Coordenada, String> places = new MiHashMap<>();
+        Coordenada saved = new Coordenada(20.65, -103.32);
+        Coordenada same = new Coordenada(20.65, -103.32);
+        Coordenada other = new Coordenada(19.43, -99.13);
+
+        places.put(saved, "Guadalajara");
+        System.out.println("mismo objeto (false): " + (saved == same));
+        System.out.println("get con otro objeto (Guadalajara): " + places.get(same));
+        System.out.println("coordenada distinta (null): " + places.get(other));
+
+        places.put(same, "GDL");
+        System.out.println("reemplazo (GDL): " + places.get(saved));
+        System.out.println("size (1): " + places.size());
     }
 }

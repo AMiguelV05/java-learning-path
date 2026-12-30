@@ -158,7 +158,7 @@ public class MiHashMap<K, V> {
                 if (previous == null) {
                     buckets[position] = current.next;
 
-                } else {
+                }else {
                     previous.next = current.next;
                 }
                 size--;
