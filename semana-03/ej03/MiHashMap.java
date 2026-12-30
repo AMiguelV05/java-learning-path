@@ -100,6 +100,13 @@ public class MiHashMap<K, V> {
         return findNode(key) != null;
     }
 
+    /**
+     * Devuelve el número de entradas almacenadas en el mapa.
+     *
+     * <p>El tamaño incluye las entradas cuyo valor asociado es {@code null}.
+     *
+     * @return {@code int} el número de entradas almacenadas en el mapa
+     */
     public int size() {
         return size;
     }
@@ -157,8 +164,7 @@ public class MiHashMap<K, V> {
             if (current.key.equals(key)) {
                 if (previous == null) {
                     buckets[position] = current.next;
-
-                }else {
+                } else {
                     previous.next = current.next;
                 }
                 size--;
