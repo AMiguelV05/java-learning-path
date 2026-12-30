@@ -22,12 +22,12 @@ public class MiHashMap<K, V> {
     private static final int INITIAL_CAPACITY = 16;
     private static final double LOAD_FACTOR = 0.75;
 
-    private static class Nodo<K, V> {
+    private static class Node<K, V> {
         private final K key;
         private V value;
-        private Nodo<K, V> next;
+        private Node<K, V> next;
 
-        public Nodo(K key, V value) {
+        public Node(K key, V value) {
             this.key = key;
             this.value = value;
             this.next = null;
@@ -35,7 +35,7 @@ public class MiHashMap<K, V> {
     }
 
     @SuppressWarnings("unchecked")
-    private Nodo<K, V>[] buckets = (Nodo<K, V>[]) new Nodo[INITIAL_CAPACITY];
+    private Node<K, V>[] buckets = (Node<K, V>[]) new Node[INITIAL_CAPACITY];
     private int size;
 
     private int index(K key) {
@@ -43,8 +43,8 @@ public class MiHashMap<K, V> {
         return hash & (buckets.length - 1);
     }
 
-    private Nodo<K, V> findNode(K key) {
-        Nodo<K, V> current = buckets[index(key)];
+    private Node<K, V> findNode(K key) {
+        Node<K, V> current = buckets[index(key)];
         while (current != null) {
             if (current.key.equals(key)) {
                 return current;
@@ -56,12 +56,12 @@ public class MiHashMap<K, V> {
 
     @SuppressWarnings("unchecked")
     private void resize() {
-        Nodo<K, V>[] oldBuckets = buckets;
-        buckets = (Nodo<K, V>[]) new Nodo[oldBuckets.length * 2];
-        for (Nodo<K, V> oldBucket : oldBuckets) {
-            Nodo<K, V> current = oldBucket;
+        Node<K, V>[] oldBuckets = buckets;
+        buckets = (Node<K, V>[]) new Node[oldBuckets.length * 2];
+        for (Node<K, V> oldBucket : oldBuckets) {
+            Node<K, V> current = oldBucket;
             while (current != null) {
-                Nodo<K, V> next = current.next;
+                Node<K, V> next = current.next;
                 int newIndex = index(current.key);
                 current.next = buckets[newIndex];
                 buckets[newIndex] = current;
@@ -82,7 +82,7 @@ public class MiHashMap<K, V> {
      * @throws NullPointerException si la clave especificada es null
      */
     public V get(K key) {
-        Nodo<K, V> node = findNode(key);
+        Node<K, V> node = findNode(key);
         return node != null ? node.value : null;
     }
 
@@ -118,11 +118,11 @@ public class MiHashMap<K, V> {
      * @throws NullPointerException si la clave especificada es {@code null}
      */
     public void put(K key, V value) {
-        Nodo<K, V> node = findNode(key);
+        Node<K, V> node = findNode(key);
 
         if (node == null) {
             int position = index(key);
-            Nodo<K, V> newNode = new Nodo<>(key, value);
+            Node<K, V> newNode = new Node<>(key, value);
 
             newNode.next = buckets[position];
             buckets[position] = newNode;
@@ -151,8 +151,8 @@ public class MiHashMap<K, V> {
      */
     public V remove(K key) {
         int position = index(key);
-        Nodo<K, V> current = buckets[position];
-        Nodo<K, V> previous = null;
+        Node<K, V> current = buckets[position];
+        Node<K, V> previous = null;
         while (current != null) {
             if (current.key.equals(key)) {
                 if (previous == null) {
