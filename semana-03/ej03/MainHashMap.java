@@ -20,5 +20,45 @@ public class MainHashMap {
         } catch (NullPointerException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
+        // size al reemplazar: 4 put válidos, pero uno reemplaza "Aa"
+        System.out.println("\nsize");
+        System.out.println("size con un reemplazo (3): " + hashMap.size());
+
+        // Eliminar el primero con nodos detrás.
+        System.out.println("\nremove: primero");
+        MiHashMap<String, Integer> first = new MiHashMap<>();
+        first.put("BBBB", 1);
+        first.put("AaBB", 2);
+        first.put("AaAa", 3);
+        System.out.println("remove AaAa (3): " + first.remove("AaAa"));
+        System.out.println("get AaBB (2): " + first.get("AaBB"));
+        System.out.println("get BBBB (1): " + first.get("BBBB"));
+        System.out.println("get AaAa (null): " + first.get("AaAa"));
+        System.out.println("size (2): " + first.size());
+
+        // Eliminar el de en medio
+        System.out.println("\nremove: en medio");
+        MiHashMap<String, Integer> middle = new MiHashMap<>();
+        middle.put("BBBB", 1);
+        middle.put("AaBB", 2);
+        middle.put("AaAa", 3);
+        System.out.println("remove AaBB (2): " + middle.remove("AaBB"));
+        System.out.println("get AaAa (3): " + middle.get("AaAa"));
+        System.out.println("get BBBB (1): " + middle.get("BBBB"));
+        System.out.println("get AaBB (null): " + middle.get("AaBB"));
+        System.out.println("size (2): " + middle.size());
+
+        // containsKey
+        System.out.println("\ncontainsKey");
+        MiHashMap<String, Integer> contains = new MiHashMap<>();
+        contains.put("tmp-01", 5);
+        contains.put("x", null);
+        System.out.println("existe (true): " + contains.containsKey("tmp-01"));
+        System.out.println("no existe (false): " + contains.containsKey("nada"));
+        System.out.println("get x (null): " + contains.get("x"));
+        System.out.println("valor null (true): " + contains.containsKey("x"));
+        contains.remove("tmp-01");
+        System.out.println("eliminada (false): " + contains.containsKey("tmp-01"));
     }
 }

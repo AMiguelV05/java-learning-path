@@ -47,9 +47,46 @@ public class MiHashMap<K, V> {
             }
             current = current.next;
         }
+
         Nodo<K, V> newNode = new Nodo<>(key, value);
         newNode.next = buckets[position];
         buckets[position] = newNode;
         size++;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean containsKey(K key) {
+        Nodo<K, V> current = buckets[index(key)];
+        while (current != null) {
+            if (current.key.equals(key)) {
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
+
+    public V remove(K key) {
+        int position = index(key);
+        Nodo<K, V> current = buckets[position];
+        Nodo<K, V> previous = null;
+        while (current != null) {
+            if (current.key.equals(key)) {
+                if (previous == null) {
+                    buckets[position] = current.next;
+
+                } else {
+                    previous.next = current.next;
+                }
+                size--;
+                return current.value;
+            }
+            previous = current;
+            current = current.next;
+        }
+        return null;
     }
 }
