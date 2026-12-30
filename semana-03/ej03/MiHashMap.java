@@ -26,47 +26,43 @@ public class MiHashMap<K, V> {
         return hash & (buckets.length - 1);
     }
 
-    public V get(K key) {
+    private Nodo<K, V> findNode(K key) {
         Nodo<K, V> current = buckets[index(key)];
         while (current != null) {
             if (current.key.equals(key)) {
-                return current.value;
+                return current;
             }
             current = current.next;
         }
         return null;
     }
 
-    public void put(K key, V value) {
-        int position = index(key);
-        Nodo<K, V> current = buckets[position];
-        while (current != null) {
-            if (current.key.equals(key)) {
-                current.value = value;
-                return;
-            }
-            current = current.next;
-        }
+    public V get(K key) {
+        Nodo<K, V> node = findNode(key);
+        return node != null ? node.value : null;
+    }
 
-        Nodo<K, V> newNode = new Nodo<>(key, value);
-        newNode.next = buckets[position];
-        buckets[position] = newNode;
-        size++;
+    public boolean containsKey(K key) {
+        return findNode(key) != null;
     }
 
     public int size() {
         return size;
     }
 
-    public boolean containsKey(K key) {
-        Nodo<K, V> current = buckets[index(key)];
-        while (current != null) {
-            if (current.key.equals(key)) {
-                return true;
-            }
-            current = current.next;
+    public void put(K key, V value) {
+        Nodo<K, V> node = findNode(key);
+
+        if (node == null) {
+            int position = index(key);
+            Nodo<K, V> newNode = new Nodo<>(key, value);
+
+            newNode.next = buckets[position];
+            buckets[position] = newNode;
+            size++;
+        } else {
+            node.value = value;
         }
-        return false;
     }
 
     public V remove(K key) {
