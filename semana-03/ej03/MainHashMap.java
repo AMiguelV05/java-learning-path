@@ -60,5 +60,26 @@ public class MainHashMap {
         System.out.println("valor null (true): " + contains.containsKey("x"));
         contains.remove("tmp-01");
         System.out.println("eliminada (false): " + contains.containsKey("tmp-01"));
+
+        // resize
+        System.out.println("\nresize");
+        MiHashMap<String, Integer> big = new MiHashMap<>();
+        for (int i = 0; i < 1000; i++) {
+            big.put("k" + i, i);
+        }
+        int missing = 0;
+        for (int i = 0; i < 1000; i++) {
+            Integer value = big.get("k" + i);
+            if (value == null || value != i) {
+                missing++;
+            }
+        }
+        System.out.println("claves perdidas (0): " + missing);
+        System.out.println("size (1000): " + big.size());
+        big.put("k500", -1);
+        System.out.println("reemplazo (-1): " + big.get("k500"));
+        System.out.println("size (1000): " + big.size());
+        System.out.println("remove k999 (999): " + big.remove("k999"));
+        System.out.println("size (999): " + big.size());
     }
 }

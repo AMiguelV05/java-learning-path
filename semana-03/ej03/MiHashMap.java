@@ -4,6 +4,7 @@ import java.util.Objects;
 
 public class MiHashMap<K, V> {
     private static final int INITIAL_CAPACITY = 16;
+    private static final double LOAD_FACTOR = 0.75;
 
     private static class Nodo<K, V> {
         private final K key;
@@ -37,6 +38,22 @@ public class MiHashMap<K, V> {
         return null;
     }
 
+    @SuppressWarnings("unchecked")
+    private void resize() {
+        Nodo<K, V>[] oldBuckets = buckets;
+        buckets = (Nodo<K, V>[]) new Nodo[oldBuckets.length * 2];
+        for (Nodo<K, V> oldBucket : oldBuckets) {
+            Nodo<K, V> current = oldBucket;
+            while (current != null) {
+                Nodo<K, V> next = current.next;
+                int newIndex = index(current.key);
+                current.next = buckets[newIndex];
+                buckets[newIndex] = current;
+                current = next;
+            }
+        }
+    }
+
     public V get(K key) {
         Nodo<K, V> node = findNode(key);
         return node != null ? node.value : null;
@@ -60,6 +77,9 @@ public class MiHashMap<K, V> {
             newNode.next = buckets[position];
             buckets[position] = newNode;
             size++;
+            if (size > buckets.length * LOAD_FACTOR) {
+                resize();
+            }
         } else {
             node.value = value;
         }
