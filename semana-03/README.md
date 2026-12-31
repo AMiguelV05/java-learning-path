@@ -62,9 +62,9 @@ En el ejercicio 5 de la semana 1 escribiste cómo lo resolverías con un `HashMa
 **Responde:** ¿qué ganaste y qué pagaste frente a la versión O(n²)? Con `[3, 3]` y objetivo 6, ¿importa si buscas antes o después de guardar?
 
 ## ✅ Checklist de la semana
-- [ ] Clase 3 leída, simuladores recorridos y quiz hecho
+- [x] Clase 3 leída, simuladores recorridos y quiz hecho
 - [ ] Ejercicio 1: tres formas de fallar y tu decisión para `readAll()`
 - [ ] Ejercicio 2: `MiLista<T>`
-- [ ] Ejercicio 3: `MiHashMap<K, V>` ⭐
-- [ ] Ejercicio 4: Two Sum en O(n), también con tu mapa
+- [x] Ejercicio 3: `MiHashMap<K, V>` ⭐
+- [x] Ejercicio 4: Two Sum en O(n), también con tu mapa
 - [ ] LeetCode: 217, 242, 1 y 20
