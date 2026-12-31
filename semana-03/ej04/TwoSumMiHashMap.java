@@ -34,3 +34,9 @@ public class TwoSumMiHashMap {
         }
     }
 }
+
+/*
+ * ¿Por qué MiHashMap no es un Map?
+ * Una clase no es un Map solo por implementar algunos métodos parecidos, como es este caso.
+ * Solo es un Map si se declara explícitamente que implementa la interfaz Map.
+ */
