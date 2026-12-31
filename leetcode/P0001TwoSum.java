@@ -23,9 +23,9 @@ public class P0001TwoSum {
         for (int i = 0; i < nums.length; i++) {
             try {
                 System.out.println("Caso " + (i + 1) + ":");
-                int[] result = solution.twoSum(nums[i], targets[i]);
                 System.out.println("Array: " + Arrays.toString(nums[i]));
                 System.out.println("Target: " + targets[i]);
+                int[] result = solution.twoSum(nums[i], targets[i]);
                 System.out.println("Resultado: " + Arrays.toString(result));
             } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
